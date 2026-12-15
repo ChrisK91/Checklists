@@ -23,27 +23,27 @@ layout: noprose
         <div class="fields fields-wide">
             <div class="field">
                 <label for="weight">weight</label>
-                <div class="input"><input id="weight" type="number" inputmode="decimal" x-model.number="weightInKg"><span class="unit">kg</span></div>
+                <div class="input"><input id="weight" type="text" inputmode="decimal" autocomplete="off" x-num="weightInKg"><span class="unit">kg</span></div>
             </div>
             <div class="field">
                 <label for="proteinConc">concentration of protein/amino acid component</label>
-                <div class="input"><input id="proteinConc" type="number" inputmode="decimal" x-model.number="proteinConcentrationGperL"><span class="unit">g/l</span></div>
+                <div class="input"><input id="proteinConc" type="text" inputmode="decimal" autocomplete="off" x-num="proteinConcentrationGperL" data-keep><span class="unit">g/l</span></div>
             </div>
             <div class="field">
                 <label for="proteinEnergy">energy of protein/amino acid component</label>
-                <div class="input"><input id="proteinEnergy" type="number" inputmode="decimal" x-model.number="proteinEnergyKcalPerL"><span class="unit">kcal/l</span></div>
+                <div class="input"><input id="proteinEnergy" type="text" inputmode="decimal" autocomplete="off" x-num="proteinEnergyKcalPerL" data-keep><span class="unit">kcal/l</span></div>
             </div>
             <div class="field">
                 <label for="lipidEnergy">energy of lipid component</label>
-                <div class="input"><input id="lipidEnergy" type="number" inputmode="decimal" x-model.number="lipidEnergyKcalPerL"><span class="unit">kcal/l</span></div>
+                <div class="input"><input id="lipidEnergy" type="text" inputmode="decimal" autocomplete="off" x-num="lipidEnergyKcalPerL" data-keep><span class="unit">kcal/l</span></div>
             </div>
             <div class="field">
                 <label for="glucoseEnergy">energy of glucose component</label>
-                <div class="input"><input id="glucoseEnergy" type="number" inputmode="decimal" x-model.number="glucoseEnergyKcalPerL"><span class="unit">kcal/l</span></div>
+                <div class="input"><input id="glucoseEnergy" type="text" inputmode="decimal" autocomplete="off" x-num="glucoseEnergyKcalPerL" data-keep><span class="unit">kcal/l</span></div>
             </div>
             <div class="field">
                 <label for="lipidPct">percentage lipid component for non-protein energy</label>
-                <div class="input"><input id="lipidPct" type="number" inputmode="decimal" x-model.number="percentageLipidEnergy"><span class="unit">%</span></div>
+                <div class="input"><input id="lipidPct" type="text" inputmode="decimal" autocomplete="off" x-num="percentageLipidEnergy" data-keep><span class="unit">%</span></div>
             </div>
         </div>
     </section>

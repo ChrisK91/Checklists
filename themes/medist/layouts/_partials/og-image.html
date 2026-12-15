@@ -1,0 +1,23 @@
+{{- /* Link-preview image (1200 × 630) for social media and messengers.
+   Built at build time from assets/og/: base.png (icon, wordmark, wave band),
+   a transparent text layer, and two TTF fonts (images.Text cannot read woff2).
+   Title grows upwards from y = 330 (home: 440, no description), the description downwards from y = 372,
+   so neither overlaps the other. Written next to the page as og.png.
+   Returns the image resource. */ -}}
+{{- $title := .Title -}}
+{{- $desc := .Description | default (.Summary | plainify) -}}
+{{- $y := 330 -}}
+{{- if .IsHome }}{{ $title = .Description }}{{ $desc = "" }}{{ $y = 440 }}{{ end -}}
+{{- $desc = $desc | plainify | htmlUnescape | truncate 150 -}}
+{{- $label := "" -}}
+{{- if eq .Section "checklists" }}{{ $label = i18n "checklist" | humanize }}{{ else if eq .Section "calculators" }}{{ $label = i18n "calculators" | humanize }}{{ end -}}
+{{- $bold := resources.Get "og/space-grotesk-bold.ttf" -}}
+{{- $reg := resources.Get "og/inter-regular.ttf" -}}
+{{- $layer := resources.Get "og/text-area.png" | images.Filter
+  (images.Text $title (dict "font" $bold "size" 58 "color" "#111827" "x" 80 "y" $y "aligny" "bottom" "linespacing" 6))
+  (images.Text $desc (dict "font" $reg "size" 30 "color" "#4b5563" "x" 80 "y" 372 "linespacing" 12)) -}}
+{{- $img := resources.Get "og/base.png" | images.Filter (images.Overlay $layer 0 0) -}}
+{{- with $label }}{{ $img = $img | images.Filter (images.Text . (dict "font" $bold "size" 26 "color" "#a5b4fc" "x" 80 "y" 571)) }}{{ end -}}
+{{- $path := printf "%sog.png" (strings.TrimPrefix "/" $.RelPermalink) -}}
+{{- $img = $img | resources.Copy $path -}}
+{{- return $img -}}

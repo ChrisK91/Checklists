@@ -16,17 +16,90 @@
 <link rel="preload" href="{{ "fonts/inter-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/space-grotesk-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ partial "css.html" . }}
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+{{- /* Link previews (Open Graph). The image is generated per page, see og-image.html. */}}
+{{ if ne .Kind "404" }}{{ $desc := cond .IsHome .Description (.Description | default (.Summary | plainify | truncate 200)) }}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="medist.org">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+{{ with $desc }}<meta property="og:description" content="{{ . | plainify }}">{{ end }}
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ cond (eq .Language.Locale "de") "de_DE" "en_US" }}">
+{{ with partialCached "og-image.html" . .RelPermalink }}<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">{{ end }}
+<meta name="twitter:card" content="summary_large_image">
+{{ end }}
 {{- /* Alpine.js only on calculator pages */}}
 {{ if eq .Layout "noprose" }}
 <script>
 /* Calculator helpers, shared by the calculator pages (content/calculators/*.html).
    medist.ok(a, b, …): true if every value is a finite number (empty fields are not).
-   medist.show(ok, value): the value, or a dash while an input is missing. */
+   medist.show(ok, value): the value, or a dash while an input is missing;
+     on German pages decimal points in the value are shown as commas.
+   x-num="prop": number field bound to prop. Accepts "72.5" and "72,5";
+     an empty or unreadable field sets prop to "" (results then show a dash).
+   Every .calc gets a "Clear" button that empties its number fields;
+     a .calc with its own .calc-actions (PSI) keeps its button, which also
+     clears the number fields by dispatching "medist-clear".
+   Fields marked data-keep (product presets) are not cleared.
+   Unreadable entries get aria-invalid; Enter moves to the next number field. */
 window.medist = {
   ok: function () { return [].every.call(arguments, function (v) { return typeof v === 'number' && isFinite(v); }); },
-  show: function (ok, value) { return ok ? value : '–'; }
+  show: function (ok, value) {
+    if (!ok) return '–';
+    return medist.comma ? String(value).replace(/(\d)\.(\d)/g, '$1,$2') : value;
+  },
+  comma: document.documentElement.lang.indexOf('de') === 0,
+  parse: function (s) {
+    s = String(s).trim().replace(',', '.');
+    return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : '';
+  },
+  clearLabel: {{ i18n "clear" | jsonify | safeJS }}
 };
+document.addEventListener('alpine:init', function () {
+  var comma = medist.comma;
+  Alpine.directive('num', function (el, d, u) {
+    var get = u.evaluateLater(d.expression), set = u.evaluateLater(d.expression + ' = __v');
+    function write(v) { set(function () {}, { scope: { __v: v } }); }
+    u.effect(function () {
+      get(function (v) {
+        if (medist.parse(el.value) === v) return;  /* don't reformat while typing */
+        el.removeAttribute('aria-invalid');
+        el.value = (v === '' || v == null) ? '' : (comma ? String(v).replace('.', ',') : String(v));
+      });
+    });
+    function mark() {  /* text that is not a number: red border, announced as invalid */
+      var bad = el.value.trim() !== '' && medist.parse(el.value) === '';
+      if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    }
+    el.addEventListener('input', function () { write(medist.parse(el.value)); mark(); });
+    /* Phone keyboards: Enter shows "Next" and moves to the next number field; "Done" on the last */
+    var root = el.closest('[x-data]') || document;
+    function fields() { return [].slice.call(root.querySelectorAll('[x-num]')).filter(function (f) { return f.offsetParent !== null; }); }
+    el.addEventListener('focus', function () { var f = fields(); el.enterKeyHint = f.indexOf(el) < f.length - 1 ? 'next' : 'done'; });
+    el.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      var f = fields(), next = f[f.indexOf(el) + 1];
+      e.preventDefault();
+      if (next) next.focus(); else el.blur();
+    });
+    var box = el.closest('.calc') || el.closest('[x-data]');
+    if (!el.hasAttribute('data-keep')) box.addEventListener('medist-clear', function () { el.value = ''; write(''); mark(); });
+  });
+});
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.calc').forEach(function (c) {
+    if (c.querySelector('.calc-actions') || !c.querySelector('[x-num]:not([data-keep])')) return;
+    var p = document.createElement('p'), b = document.createElement('button');
+    p.className = 'calc-actions'; b.className = 'btn'; b.type = 'button'; b.textContent = medist.clearLabel;
+    b.addEventListener('click', function () { c.dispatchEvent(new CustomEvent('medist-clear')); var f = c.querySelector('[x-num]:not([data-keep])'); if (f) f.focus(); });
+    p.appendChild(b); c.appendChild(p);
+  });
+});
 </script>
 {{ with resources.Get "js/alpine.min.js" | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}{{ end }}
 <script defer src="https://analytics.chrisk91.me/script.js" data-website-id="fb456b1e-57d7-4303-b87d-909de2093dcc" data-do-not-track="true"></script>

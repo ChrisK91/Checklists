@@ -86,3 +86,6 @@ other = 'Page not found'
 other = 'Medication data for the app'
 [getOnGooglePlay]
 other = 'Get it on Google Play'
+
+[clear]
+other = 'Clear'
