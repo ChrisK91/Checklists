@@ -45,7 +45,8 @@
    Every .calc gets a "Clear" button that empties its number fields;
      a .calc with its own .calc-actions (PSI) keeps its button, which also
      clears the number fields by dispatching "medist-clear".
-   Fields marked data-keep (product presets) are not cleared. */
+   Fields marked data-keep (product presets) are not cleared.
+   Unreadable entries get aria-invalid; Enter moves to the next number field. */
 window.medist = {
   ok: function () { return [].every.call(arguments, function (v) { return typeof v === 'number' && isFinite(v); }); },
   show: function (ok, value) {
@@ -67,12 +68,27 @@ document.addEventListener('alpine:init', function () {
     u.effect(function () {
       get(function (v) {
         if (medist.parse(el.value) === v) return;  /* don't reformat while typing */
+        el.removeAttribute('aria-invalid');
         el.value = (v === '' || v == null) ? '' : (comma ? String(v).replace('.', ',') : String(v));
       });
     });
-    el.addEventListener('input', function () { write(medist.parse(el.value)); });
+    function mark() {  /* text that is not a number: red border, announced as invalid */
+      var bad = el.value.trim() !== '' && medist.parse(el.value) === '';
+      if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    }
+    el.addEventListener('input', function () { write(medist.parse(el.value)); mark(); });
+    /* Phone keyboards: Enter shows "Next" and moves to the next number field; "Done" on the last */
+    var root = el.closest('[x-data]') || document;
+    function fields() { return [].slice.call(root.querySelectorAll('[x-num]')).filter(function (f) { return f.offsetParent !== null; }); }
+    el.addEventListener('focus', function () { var f = fields(); el.enterKeyHint = f.indexOf(el) < f.length - 1 ? 'next' : 'done'; });
+    el.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      var f = fields(), next = f[f.indexOf(el) + 1];
+      e.preventDefault();
+      if (next) next.focus(); else el.blur();
+    });
     var box = el.closest('.calc') || el.closest('[x-data]');
-    if (!el.hasAttribute('data-keep')) box.addEventListener('medist-clear', function () { el.value = ''; write(''); });
+    if (!el.hasAttribute('data-keep')) box.addEventListener('medist-clear', function () { el.value = ''; write(''); mark(); });
   });
 });
 document.addEventListener('DOMContentLoaded', function () {

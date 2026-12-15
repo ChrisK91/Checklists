@@ -60,6 +60,7 @@ function myCalc() {
 
 `x-num` binds a number field and accepts a decimal point or comma ("72,5"); an empty or unreadable field gives `""`.
 `medist.ok(…)` is true when every value is a number; `medist.show(ok, value)` shows a dash until then, and on German pages shows decimal commas.
+Unreadable entries get `aria-invalid` (red border); Enter on the phone keyboard moves to the next number field.
 Every `.calc` box gets a "Clear" button that empties its number fields; mark presets that should stay with `data-keep`.
 A box with its own `.calc-actions` keeps its button instead (it can clear the fields with `$dispatch('medist-clear')`).
 Markup classes: `calc`, `fields`, `field`, `input` + `unit`, `radios`, `results`, `result` (`name`, `value`, `formula`).

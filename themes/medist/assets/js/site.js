@@ -227,6 +227,13 @@
         var on = id !== null && decodeURIComponent(a.hash.slice(1)) === id;
         a.classList.toggle('active', on);
         if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        /* Desktop contents list with its own scrollbar: keep the active entry in view */
+        var box = on && a.closest('.toc');
+        if (box && box.scrollHeight > box.clientHeight) {
+          var r = a.getBoundingClientRect(), br = box.getBoundingClientRect();
+          if (r.top < br.top + 24) box.scrollTop -= br.top + 24 - r.top;
+          else if (r.bottom > br.bottom - 24) box.scrollTop += r.bottom - br.bottom + 24;
+        }
       });
     };
     window.addEventListener('scroll', function () {
