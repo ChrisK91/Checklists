@@ -63,7 +63,7 @@ All colours are CSS custom properties, which Tailwind 4 reads through `@theme`. 
 
 The fonts are served from medist.org itself, so the browser sends no request to Google (no GDPR issue). They were taken from the official variable fonts (Google Fonts distribution) and subset to Latin, Latin Extended-A, punctuation, super- and subscripts (CO₂, HCO₃⁻), arrows and math operators (≥ ≤ − × ±). Google's own web subsets leave out these symbols, which the content uses. `font-display: swap` shows text immediately in the fallback font. Licence: SIL Open Font License, copies in `fonts/OFL-*.txt`.
 
-**Wordmark:** `med` in Space Grotesk 700 with an additional 0.035em outline in the same colour (700 is the font's maximum weight; the outline makes it heavier without changing the letter shapes), in `--c-brand`. `ist` in Space Grotesk 300, ink colour. `.org` in 300, muted.
+**Wordmark:** `med` in Space Grotesk 700 with an additional 0.035em outline in the same colour (700 is the font's maximum weight; the outline makes it heavier without changing the letter shapes), with 0.04em letter-spacing so the heavier letters do not touch, in `--c-brand`. `ist` in Space Grotesk 300, ink colour. `.org` in 300, muted.
 
 | Style | Size (mobile → desktop) | Weight | Line height | Use |
 |---|---|---|---|---|

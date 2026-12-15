@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="measure">
+  <div class="page-head" style="border:0;padding-bottom:8px">
+    <h1>{{ if eq .Kind "taxonomy" }}{{ i18n "tags" | humanize }}{{ else if eq .Kind "term" }}{{ .Title | i18n | default .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+    {{ if eq .Kind "term" }}<p class="lead">{{ i18n "browseTag" (.Title | i18n | default .Title) }}</p>{{ end }}
+  </div>
+  <ul class="index">
+  {{ if eq .Kind "taxonomy" }}
+    {{ range .Data.Terms.Alphabetical }}<li><a class="item" href="{{ .Page.RelPermalink }}"><span class="row"><span class="t">{{ .Page.Title | i18n | default .Page.Title }}</span><time>{{ .Count }}</time></span></a></li>{{ end }}
+  {{ else }}
+    {{ range .RegularPages.ByTitle }}<li><a class="item" href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span>{{ with .Description }}<span class="d">{{ . }}</span>{{ end }}</a></li>{{ end }}
+  {{ end }}
+  </ul>
+</div>
+{{ end }}

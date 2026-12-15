@@ -1,0 +1,4 @@
+{{ range .Page.Resources }}{{ if eq .Name "pocketcard" }}
+<p>The gist of this page is available as pocket card. You can download it via the link below.</p>
+<p class="download"><a href="{{ .RelPermalink }}">Download Pocketcard</a><span class="filemeta">PDF, {{ div (len .Content) 1024 }} KB</span></p>
+{{ end }}{{ end }}

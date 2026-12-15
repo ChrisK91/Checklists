@@ -1,0 +1,22 @@
+{{ $here := . }}
+<header class="site-header">
+  <div class="inner">
+    {{ partial "wordmark.html" . }}
+    <nav class="nav" aria-label="Main">
+      {{ range slice "checklists" "calculators" }}{{ with $.Site.GetPage . }}<a href="{{ .RelPermalink }}"{{ if or (eq $here.Section .Section) }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}{{ end }}
+      {{ with .Site.GetPage "/about" }}<a href="{{ .RelPermalink }}"{{ if eq $here.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}
+    </nav>
+    <div class="tools">
+      <form class="search" role="search" onsubmit="return false"><input type="search" placeholder="{{ i18n "searchplaceholder" }}" aria-label="Search"></form>
+      <a class="search-link" href="#" aria-label="Search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg></a>
+      <div class="lang" aria-label="Language">
+        {{ range $i, $l := .Site.Languages }}{{ if $i }}<span class="sep">·</span>{{ end }}
+          {{ if eq $l.Lang $.Language.Lang }}<span aria-current="true">{{ upper $l.Lang }}</span>
+          {{ else }}{{ $t := "" }}{{ range $.Translations }}{{ if eq .Language.Lang $l.Lang }}{{ $t = .RelPermalink }}{{ end }}{{ end }}
+            {{ if $t }}<a href="{{ $t }}" hreflang="{{ $l.Lang }}">{{ upper $l.Lang }}</a>{{ else }}<a href="{{ (index (where $.Sites "Language.Lang" $l.Lang) 0).Home.RelPermalink }}" hreflang="{{ $l.Lang }}" title="No translation of this page; goes to the start page">{{ upper $l.Lang }}</a>{{ end }}
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</header>
