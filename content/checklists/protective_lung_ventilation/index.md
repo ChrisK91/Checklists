@@ -10,7 +10,7 @@ postid: 39f24a2e3b654b86b163fdbb0e6d1c80
 resources:
 - name: pocketcard
   src: protective_lung_ventilation.pdf
-  title: Protectiv Lung Ventilation Pocketcard
+  title: Protective Lung Ventilation Pocketcard
 ---
 
 ## General
@@ -19,7 +19,7 @@ Protective lung ventilation aims for low tidal volume ventilation. A [large stud
 
 ## Ventilation setup and adjustment
 
-- Calculate the predicted body weight (men: 50 + 0.91 (length in cm - 152), women: 45 + 0.91 (length in cm - 152)). A calculator can be found in the [ventilation calculators]({{< relref "calculators/ventilation">}})
+- Calculate the predicted body weight (men: 50 + 0.91 (length in cm - 152), women: 45.5 + 0.91 (length in cm - 152)). A calculator can be found in the [ventilation calculators]({{< relref "calculators/ventilation">}})
 - Initial tidal volume Vt = 8ml/kg predicted body weight
   - Reduce Vt by 1 ml/kg at intervals up to 2 hours until Vt = 6 ml/kg/PBW
 - set RR (respiratory rate) to baseline ventilation, but not over 35/min

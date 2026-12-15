@@ -10,7 +10,7 @@ postid: ba3321fba29346ecb7862f0c0ec6cee7
 
 The [2021 ESC/EACTS Guidelines for the management of valvular heart disease](https://academic.oup.com/eurheartj/article/43/7/561/6358470#364291515) provide target INR for various mechanical valves, emphasizing that a median INR should be targeted instead of an INR range.
 
-Note that a **mitral or tricuspid valve replacement** qualifies for the higher INR target as a "risk faktor".
+Note that a **mitral or tricuspid valve replacement** qualifies for the higher INR target as a "risk factor".
 
 {{< html >}}
 <table class="table-auto not-prose">
@@ -21,7 +21,7 @@ Note that a **mitral or tricuspid valve replacement** qualifies for the higher I
 </tr>
 <tr>
   <th class="px-2 text-center">none</th>
-  <th class="px-2 text-center">&ge;1 risk faktor</th>
+  <th class="px-2 text-center">&ge;1 risk factor</th>
 </tr>
 </thead>
 <tbody>

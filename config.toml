@@ -6,7 +6,6 @@ theme = "tailwind-theme"
 author = "Christian J."
 enableGitInfo = true
 mainSections = ['checklists', 'calculators']
-googleAnalytics = 'G-R39L27N49K'
 
 [languages]
   [languages.en]

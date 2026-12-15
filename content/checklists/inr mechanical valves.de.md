@@ -1,7 +1,7 @@
 ---
 title: Ziel-INR für mechanischen Klappenersatz
 date: 2023-08-17
-description: Overview of target INR for mechanical valves
+description: Übersicht über den Ziel-INR bei mechanischem Klappenersatz
 tags: [checklist, general]
 toc: False
 comments: true
@@ -17,7 +17,7 @@ Bei **Mitral- oder Trikuspidalersatz** als "Risikofaktor" gilt das höhere INR-Z
 <thead>
 <tr>
   <th rowspan="2" class="font-normal border-r border-r-gray-300 px-2 align-middle"><b>Thrombogenität</b></th>
-  <th colspan="2" class="font-normal px-2"><b>Riskofaktoren:</b><br /><small class="text-gray-500 tracking-tighter">Mitral- oder Trikuspdialersatz; frühere Thromboembolie; Vorhofflimmern; Mitralklappenstenose jeglichen Grades; LVEF &lt;35%.</small></th>
+  <th colspan="2" class="font-normal px-2"><b>Risikofaktoren:</b><br /><small class="text-gray-500 tracking-tighter">Mitral- oder Trikuspidalersatz; frühere Thromboembolie; Vorhofflimmern; Mitralklappenstenose jeglichen Grades; LVEF &lt;35%.</small></th>
 </tr>
 <tr>
   <th class="px-2 text-center">Keine</th>

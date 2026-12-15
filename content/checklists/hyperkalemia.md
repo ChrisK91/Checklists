@@ -38,7 +38,7 @@ Different strategies exist to assess the severity of hyperkalemia, using combina
         <td class="text-right">mild</td>
         <td>
         <ul class="p-0 m-0">
-            <li class="py-0 my-0">K < 5.5 &ndash; 5.9 mmol/l</li>
+            <li class="py-0 my-0">K 5.5 &ndash; 5.9 mmol/l</li>
             <li class="py-0 my-0">no ECG changes</li>
             <li class="py-0 my-0">no renal disease</li>
         </ul>
@@ -58,7 +58,7 @@ Different strategies exist to assess the severity of hyperkalemia, using combina
         <td class="text-right">severe, hyperkalemic emergency</td>
         <td>
         <ul class="p-0 m-0">
-            <li class="py-0 my-0">K > 6.5 mmol/l, or > 5.5. mmol/ with the following:</li>
+            <li class="py-0 my-0">K > 6.5 mmol/l, or > 5.5 mmol/l with the following:</li>
             <li class="py-0 my-0"><b>any</b> ECG changes</li>
             <li class="py-0 my-0"><b>any</b> significant renal impairment</li>
             <li class="py-0 my-0">ongoing tissue breakdown, ongoing potassium absorption (e.g. gi-bleeding) </li>

@@ -1,13 +1,13 @@
 ---
 title: Über
 date: 2021-08-03
-description: Eine Kurze beschreibung über mich.
+description: Eine kurze Beschreibung über mich.
 keywords: [about, creator]
 type: about
 ---
 <!-- LTeX: language=de-DE -->
 
-Ich arbeite als Arzt in der Inneren Medizin, mit aktueller Rotation in der Intensivmedizin. Ich mag Dinge, die man "abhaken" kann. In meinen eigenen Notizen habe ich bisher einiges an persönlichen Checklisten zusammengesammelt. Um ein bisschen Ordnung zu schaffen, erstand diese Seite.
+Ich arbeite als Arzt in der Inneren Medizin, mit aktueller Rotation in der Intensivmedizin. Ich mag Dinge, die man "abhaken" kann. In meinen eigenen Notizen habe ich bisher einiges an persönlichen Checklisten zusammengesammelt. Um ein bisschen Ordnung zu schaffen, entstand diese Seite.
 
 Die Links unten führen zu anderen Seiten von mir.
 

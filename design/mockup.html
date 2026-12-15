@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>medist.org – design mockup</title>
 <style>
+/* ---------- Fonts (self-hosted, SIL OFL; see fonts/OFL-*.txt) ---------- */
+@font-face { font-family: "Inter"; src: url("fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-italic-var.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-var.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
 /* ---------- Tokens (become @theme variables in Tailwind 4) ---------- */
 :root {
   color-scheme: light;
@@ -15,7 +19,7 @@
   --c-muted: #4b5563;
   --c-line: #e5e7eb;
   --c-line-strong: #9ca3af;
-  --c-accent: #4338ca;
+  --c-accent: #4f46e5;
   --c-accent-soft: #eef2ff;
   --c-checklist: #166534;
   --c-calculator: #1e40af;
@@ -24,7 +28,9 @@
   --c-danger: #991b1b;
   --c-danger-bg: #fef2f2;
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 28' width='56' height='28'%3E%3Cpath fill='%23000' d='M56 26v2h-7.75c2.3-1.27 4.94-2 7.75-2zm-26 2a2 2 0 1 0-4 0h-4.09A25.98 25.98 0 0 0 0 16v-2c.67 0 1.34.02 2 .07V14a2 2 0 0 0-2-2v-2a4 4 0 0 1 3.98 3.6 28.09 28.09 0 0 1 2.8-3.86A8 8 0 0 0 0 6V4a9.99 9.99 0 0 1 8.17 4.23c.94-.95 1.96-1.83 3.03-2.63A13.98 13.98 0 0 0 0 0h7.75c2 1.1 3.73 2.63 5.1 4.45 1.12-.72 2.3-1.37 3.53-1.93A20.1 20.1 0 0 0 14.28 0h2.7c.45.56.88 1.14 1.29 1.74 1.3-.48 2.63-.87 4-1.15-.11-.2-.23-.4-.36-.59H26v.07a28.4 28.4 0 0 1 4 0V0h4.09l-.37.59c1.38.28 2.72.67 4.01 1.15.4-.6.84-1.18 1.3-1.74h2.69a20.1 20.1 0 0 0-2.1 2.52c1.23.56 2.41 1.2 3.54 1.93A16.08 16.08 0 0 1 48.25 0H56c-4.58 0-8.65 2.2-11.2 5.6 1.07.8 2.09 1.68 3.03 2.63A9.99 9.99 0 0 1 56 4v2a8 8 0 0 0-6.77 3.74c1.03 1.2 1.97 2.5 2.79 3.86A4 4 0 0 1 56 10v2a2 2 0 0 0-2 2.07 28.4 28.4 0 0 1 2-.07v2c-9.2 0-17.3 4.78-21.91 12H30zM7.75 28H0v-2c2.81 0 5.46.73 7.75 2zM56 20v2c-5.6 0-10.65 2.3-14.28 6h-2.7c4.04-4.89 10.15-8 16.98-8zm-39.03 8h-2.69C10.65 24.3 5.6 22 0 22v-2c6.83 0 12.94 3.11 16.97 8zm15.01-.4a28.09 28.09 0 0 1 2.8-3.86 8 8 0 0 0-13.55 0c1.03 1.2 1.97 2.5 2.79 3.86a4 4 0 0 1 7.96 0zm14.29-11.86c1.3-.48 2.63-.87 4-1.15a25.99 25.99 0 0 0-44.55 0c1.38.28 2.72.67 4.01 1.15a21.98 21.98 0 0 1 36.54 0zm-5.43 2.71c1.13-.72 2.3-1.37 3.54-1.93a19.98 19.98 0 0 0-32.76 0c1.23.56 2.41 1.2 3.54 1.93a15.98 15.98 0 0 1 25.68 0zm-4.67 3.78c.94-.95 1.96-1.83 3.03-2.63a13.98 13.98 0 0 0-22.4 0c1.07.8 2.09 1.68 3.03 2.63a9.99 9.99 0 0 1 16.34 0z'%3E%3C/path%3E%3C/svg%3E");
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -32,7 +38,7 @@
     color-scheme: dark;
     --c-bg: #111827; --c-surface: #1a2230; --c-ink: #f3f4f6; --c-text: #d1d5db;
     --c-muted: #9ca3af; --c-line: #2d3748; --c-line-strong: #4b5563;
-    --c-accent: #a5b4fc; --c-accent-soft: #1e1b4b;
+    --c-accent: #818cf8; --c-accent-soft: #1e1b4b;
     --c-checklist: #86efac; --c-calculator: #93c5fd;
     --c-warn: #fcd34d; --c-warn-bg: #2a2110; --c-danger: #fca5a5; --c-danger-bg: #2a1414;
   }
@@ -41,7 +47,7 @@
   color-scheme: dark;
   --c-bg: #111827; --c-surface: #1a2230; --c-ink: #f3f4f6; --c-text: #d1d5db;
   --c-muted: #9ca3af; --c-line: #2d3748; --c-line-strong: #4b5563;
-  --c-accent: #a5b4fc; --c-accent-soft: #1e1b4b;
+  --c-accent: #818cf8; --c-accent-soft: #1e1b4b;
   --c-checklist: #86efac; --c-calculator: #93c5fd;
   --c-warn: #fcd34d; --c-warn-bg: #2a2110; --c-danger: #fca5a5; --c-danger-bg: #2a1414;
 }
@@ -80,8 +86,8 @@ sub, sup { line-height: 0; }
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 24px;
   min-height: 56px;
 }
-.brand { color: var(--c-ink); text-decoration: none; font-size: 1.1875rem; letter-spacing: -.01em; font-weight: 400; }
-.brand b { font-weight: 700; }
+.brand { font-family: var(--font-head); color: var(--c-ink); text-decoration: none; font-size: 1.375rem; letter-spacing: -.01em; font-weight: 300; line-height: 1; }
+.brand b { font-weight: 700; color: var(--c-accent); -webkit-text-stroke: .035em var(--c-accent); }
 .brand span { color: var(--c-muted); }
 .nav { display: flex; gap: 4px; grid-column: 1 / -1; grid-row: 2; margin: 0 -8px; overflow-x: auto; }
 .nav a, .lang a, .lang span {
@@ -89,7 +95,7 @@ sub, sup { line-height: 0; }
   min-height: 40px; display: inline-flex; align-items: center;
 }
 .nav a:hover, .lang a:hover { color: var(--c-accent); text-decoration: underline; }
-.nav a[aria-current="page"] { color: var(--c-ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--c-ink); }
+.nav a[aria-current="page"] { color: var(--c-ink); font-weight: 600; box-shadow: inset 0 -3px 0 var(--c-accent); }
 .tools { display: flex; align-items: center; gap: 8px; justify-self: end; grid-column: 3; }
 .search input {
   font: inherit; font-size: .9375rem; width: 15rem; height: 36px; padding: 0 10px;
@@ -123,8 +129,8 @@ main { flex: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 24px 16p
 .eyebrow .type-calculator { color: var(--c-calculator); }
 .eyebrow a { color: var(--c-muted); font-weight: 400; text-decoration: none; }
 .eyebrow a:hover { color: var(--c-accent); text-decoration: underline; }
-h1 { color: var(--c-ink); font-size: 1.75rem; line-height: 1.2; font-weight: 650; letter-spacing: -.015em; margin: 0 0 8px; }
-@media (min-width: 768px) { h1 { font-size: 2rem; } }
+h1 { font-family: var(--font-head); color: var(--c-ink); font-size: 1.875rem; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; margin: 0 0 8px; }
+@media (min-width: 768px) { h1 { font-size: 2.25rem; } }
 .lead { color: var(--c-muted); font-size: 1.0625rem; line-height: 1.5; margin: 0 0 8px; }
 @media (min-width: 768px) { .lead { font-size: 1.125rem; } }
 .meta { color: var(--c-muted); font-size: .875rem; margin: 0; }
@@ -147,18 +153,18 @@ details.toc-mobile ol { margin: 0 0 12px; }
 .toc li a, details.toc-mobile li a { display: block; padding: 4px 0 4px 12px; color: var(--c-text); text-decoration: none; line-height: 1.35; }
 .toc li a { margin-left: -1px; border-left: 2px solid transparent; }
 .toc li a:hover, details.toc-mobile li a:hover { color: var(--c-accent); }
-.toc li a.active { color: var(--c-ink); border-left-color: var(--c-ink); font-weight: 600; }
+.toc li a.active { color: var(--c-accent); border-left-color: var(--c-accent); font-weight: 600; }
 .toc .aside-meta { margin-top: 24px; color: var(--c-muted); line-height: 1.5; }
 .toc .aside-meta a { color: var(--c-muted); }
 
 /* ---------- Prose ---------- */
 .prose > :first-child { margin-top: 0; }
 .prose h2 {
-  color: var(--c-ink); font-size: 1.25rem; line-height: 1.3; font-weight: 650; letter-spacing: -.01em;
+  font-family: var(--font-head); color: var(--c-ink); font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em;
   margin: 2.25rem 0 .75rem; padding-top: 1.25rem; border-top: 1px solid var(--c-line);
 }
 .prose h2:first-child { border-top: 0; padding-top: 0; margin-top: 1.25rem; }
-.prose h3 { color: var(--c-ink); font-size: 1.0625rem; line-height: 1.35; font-weight: 650; margin: 1.75rem 0 .5rem; }
+.prose h3 { font-family: var(--font-head); color: var(--c-ink); font-size: 1.125rem; line-height: 1.3; font-weight: 600; margin: 1.75rem 0 .5rem; }
 .prose p { margin: 0 0 1rem; }
 .prose ul, .prose ol { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.45; }
 .prose li { margin: .3rem 0; padding-left: .125rem; }
@@ -212,18 +218,17 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
 
 .home-grid { display: grid; gap: 40px; }
 @media (min-width: 900px) { .home-grid { grid-template-columns: 1fr 1fr; gap: 56px; } }
-.section-title { font-size: 1.0625rem; color: var(--c-ink); font-weight: 650; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
-.section-title a { font-size: .875rem; font-weight: 400; }
+.section-title { font-family: var(--font-head); font-size: 1.25rem; color: var(--c-ink); font-weight: 650; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+.section-title a { font-family: var(--font-sans); font-size: .875rem; font-weight: 400; }
 .section-title .type-checklist { color: var(--c-checklist); }
 .section-title .type-calculator { color: var(--c-calculator); }
 .intro { max-width: 42rem; margin-bottom: 40px; }
 .intro p { margin: 0 0 .75rem; }
-.more { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--c-line); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9375rem; }
 
 /* ---------- Calculator ---------- */
 .calc { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 8px; padding: 20px; margin: 0 0 28px; }
 @media (max-width: 480px) { .calc { padding: 16px; margin-left: -4px; margin-right: -4px; } }
-.calc h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 1.1875rem; }
+.calc h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 1.25rem; }
 .calc .desc { color: var(--c-muted); font-size: .9375rem; margin: 0 0 16px; }
 .fields { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
 .field label, .field .label { display: block; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--c-ink); margin-bottom: 6px; }
@@ -253,10 +258,33 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
 }
 .btn:hover { border-color: var(--c-ink); }
 
-/* ---------- Footer ---------- */
-.site-footer { border-top: 1px solid var(--c-line); }
-.site-footer .inner { max-width: 72rem; margin: 0 auto; padding: 20px 16px 28px; font-size: .875rem; color: var(--c-muted); display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.site-footer a { color: var(--c-muted); }
+/* ---------- Footer (dark band with the wave pattern of the old site) ---------- */
+.site-footer {
+  --c-accent: #a5b4fc; --c-ink: #f9fafb; --c-muted: #9ca3af;
+  position: relative; overflow: hidden; background: #111827; color: #d1d5db; font-size: .9375rem;
+}
+:root[data-theme="dark"] .site-footer { background: #0b101b; border-top: 1px solid #1f2937; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-footer { background: #0b101b; border-top: 1px solid #1f2937; } }
+.site-footer::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; background: #f9fafb; opacity: .22;
+  -webkit-mask: var(--wave) 0 0 / 56px 28px repeat, linear-gradient(to left, #000 0%, transparent 75%);
+  -webkit-mask-composite: source-in; mask: var(--wave) 0 0 / 56px 28px repeat, linear-gradient(to left, #000 0%, transparent 75%);
+  mask-composite: intersect;
+}
+@media (max-width: 767px) { .site-footer::before { opacity: .14; } }
+.site-footer .inner {
+  position: relative; max-width: 72rem; margin: 0 auto; padding: 32px 16px 36px;
+  display: grid; gap: 20px 48px; grid-template-columns: 1fr;
+}
+@media (min-width: 768px) { .site-footer .inner { grid-template-columns: auto 1fr; padding: 40px 16px 48px; } }
+.site-footer .brand { font-size: 1.25rem; }
+.site-footer .brand span { color: #9ca3af; }
+.site-footer p { margin: 8px 0 0; color: #9ca3af; font-size: .875rem; }
+.site-footer a { color: #e5e7eb; }
+.site-footer a:hover { color: #fff; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; align-content: start; }
+.site-footer nav a { text-decoration: none; padding: 6px 0; }
+.site-footer nav a:hover { text-decoration: underline; }
 
 /* Views */
 [data-view] { display: none; }
@@ -317,8 +345,8 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
   <div class="intro">
     <h1>Welcome</h1>
     <p>This is some sort of "notebook" with a growing collection of checklists and calculators.</p>
-    <p>For obvious reasons, you should not rely on these lists alone, as I cannot guarantee that they will always be correct. This page is very much a work in progress. If you are interested in the source code used to generate these files, you can find them via the GitHub-Button.</p>
-    <p>The name of the sites comes from <strong>med</strong>ical checkl<strong>ist</strong>.</p>
+    <p>For obvious reasons, you should not rely on these lists alone, as I cannot guarantee that they will always be correct. This page is very much a work in progress. If you are interested in the source code used to generate these files, you can find them via the GitHub link.</p>
+    <p>The name of the site comes from <strong>med</strong>ical checkl<strong>ist</strong>.</p>
   </div>
 
   <div class="home-grid">
@@ -363,11 +391,6 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
     </div>
   </div>
 
-  <div class="more">
-    <a href="#">Links and literature</a>
-    <a href="#">PerfuRate App</a>
-    <a href="#">Tags</a>
-  </div>
 </div>
 
 <!-- ================= CHECKLIST INDEX ================= -->
@@ -421,7 +444,7 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
         <li>get samples</li>
         <li>start empiric antibiotics
           <ul>
-            <li>first doses is a normal dose, even in renal failure</li>
+            <li>first dose is a normal dose, even in renal failure</li>
             <li>aim for application within max. 30 minutes!</li>
           </ul>
         </li>
@@ -432,7 +455,7 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
       <ul>
         <li>Isotonic crystalloids:
           <ul>
-            <li>30 ml/kg KG in hypotension and lactate &gt;= 4 mmol/l
+            <li>30 ml/kg in hypotension and lactate &gt;= 4 mmol/l
               <ul>
                 <li>the administration of large amounts of fluid is suggested by various guidelines. There are however studies showing increased mortality. <a href="https://litfl.com/fluid-bolus-therapy/">This article on litfl</a> has an overview on some studies.</li>
               </ul>
@@ -460,7 +483,7 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
         <li>nutrition
           <ul>
             <li>start when hemodynamic stability is reached</li>
-            <li>don’t lower blood glucose too aggressively, aim for 140 - 180 mg/dl,</li>
+            <li>don’t lower blood glucose too aggressively, aim for 140 - 180 mg/dl</li>
           </ul>
         </li>
       </ul>
@@ -488,7 +511,7 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
   </header>
   <div class="prose">
     <p style="margin-top:1.25rem">The <a href="#">2021 ESC/EACTS Guidelines for the management of valvular heart disease</a> provide target INR for various mechanical valves, emphasizing that a median INR should be targeted instead of an INR range.</p>
-    <p>Note that a <strong>mitral or tricuspid valve replacement</strong> qualifies for the higher INR target as a "risk faktor".</p>
+    <p>Note that a <strong>mitral or tricuspid valve replacement</strong> qualifies for the higher INR target as a "risk factor".</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -496,7 +519,7 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
             <th rowspan="2" class="rowhead">Prosthesis thrombogenicity</th>
             <th colspan="2" style="text-align:center">Patient-related risk factors:<small>Mitral or tricuspid valve replacement; previous thromboembolism; atrial fibrillation; mitral stenosis of any degree; LVEF &lt;35%.</small></th>
           </tr>
-          <tr><th class="num">none</th><th class="num">≥1 risk faktor</th></tr>
+          <tr><th class="num">none</th><th class="num">≥1 risk factor</th></tr>
         </thead>
         <tbody>
           <tr><td class="rowhead"><b>Low</b><small>Carbomedics, Medtronic Hall, ATS, Medtronic Open-Pivot, St Jude Medical, Sorin Bicarbon</small></td><td class="num">2.5</td><td class="num">3.0</td></tr>
@@ -512,7 +535,7 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
       <table>
         <thead><tr><th style="width:28%">Severity</th><th>Criteria</th></tr></thead>
         <tbody>
-          <tr><td>mild</td><td><ul><li>K &lt; 5.5 – 5.9 mmol/l</li><li>no ECG changes</li><li>no renal disease</li></ul></td></tr>
+          <tr><td>mild</td><td><ul><li>K 5.5 – 5.9 mmol/l</li><li>no ECG changes</li><li>no renal disease</li></ul></td></tr>
           <tr><td>moderate</td><td><ul><li>K 5.5 – 6.5 mmol/l</li><li>no ECG changes</li><li>renal impairment (oliguria, end-stage renal disease)</li></ul></td></tr>
         </tbody>
       </table>
@@ -634,14 +657,16 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
     <div class="sw"><i style="background:var(--c-warn)"></i><div>Warning<br><code>--c-warn</code></div></div>
     <div class="sw"><i style="background:var(--c-danger)"></i><div>Danger<br><code>--c-danger</code></div></div>
   </div>
-  <div class="prose"><h2>Type scale</h2></div>
+  <div class="prose"><h2>Type</h2></div>
   <div class="typescale">
-    <h1>Page title, 32 px</h1>
-    <p class="lead">Lead / page description, 18 px muted</p>
-    <div class="prose"><h2 style="border:0;padding:0;margin:0 0 12px">Section heading, 20 px</h2><h3 style="margin:0 0 12px">Sub-section heading, 17 px</h3><p>Body text, 17 px with 1.6 line height. <strong>Bold lead words</strong> and <a href="#">links</a>.</p></div>
-    <p class="eyebrow"><span>Label / eyebrow, 13 px</span></p>
-    <p class="meta">Meta and small text, 14 px</p>
-    <div class="result" style="max-width:20rem"><span class="name">Result</span><output class="value">12.40<small>mmol/l</small></output><span class="formula">Formula, 13 px monospace</span></div>
+    <p class="meta">Wordmark: Space Grotesk 700 with a .035em outline for "med", 300 for "ist"</p>
+    <p><a class="brand" href="#" style="font-size:2.5rem"><b>med</b>ist<span>.org</span></a></p>
+    <h1>Page title – Space Grotesk 700, 36 px</h1>
+    <p class="lead">Lead / page description – Inter 400, 18 px, muted</p>
+    <div class="prose"><h2 style="border:0;padding:0;margin:0 0 12px">Section heading – Space Grotesk 600, 22 px</h2><h3 style="margin:0 0 12px">Sub-section heading – Space Grotesk 600, 18 px</h3><p>Body text – Inter 400, 17 px, 1.6 line height. <strong>Bold lead words</strong>, <a href="#">links</a> and <i>italic formula text</i>. Glyph check: ≥ ≤ − – µ × ± p<sub>a</sub>CO₂ HCO₃⁻ äöüß ÄÖÜ.</p></div>
+    <p class="eyebrow"><span>Label / eyebrow – Inter 600, 13 px</span></p>
+    <p class="meta">Meta and small text – Inter 400, 14 px</p>
+    <div class="result" style="max-width:22rem"><span class="name">Result</span><output class="value">12.40<small>mmol/l</small></output><span class="formula">Formula – system monospace, 13 px</span></div>
   </div>
 </div>
 
@@ -649,9 +674,17 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
 
 <footer class="site-footer">
   <div class="inner">
-    <span>made by <a href="#">me</a></span>
-    <a href="#">Source on GitHub</a>
-    <span>Page last modified on 9 September 2021</span>
+    <div>
+      <a class="brand" href="#home" data-go-link="home"><b>med</b>ist<span>.org</span></a>
+      <p>made by <a href="#">me</a> · Page last modified on 9 September 2021</p>
+    </div>
+    <nav aria-label="More">
+      <a href="#">About</a>
+      <a href="#">Links and literature</a>
+      <a href="#">PerfuRate App</a>
+      <a href="#">Tags</a>
+      <a href="#">Source on GitHub</a>
+    </nav>
   </div>
 </footer>
 
