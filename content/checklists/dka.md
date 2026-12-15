@@ -4,8 +4,6 @@ date: 2021-09-12
 description: Management of diabetic ketoacidosis.
 tags: [checklist, general, endocrinology]
 toc: True
-comments: True
-postid: c6681375c2ed4e45a5f93abe5f0f7666
 ---
 
 Diabetic ketoacidosis is a severe and potential life-threatening complication of diabetic mellitus. Glucose levels are usually moderately elevated, however they can range from normal/slightly increased levels (euglycemic states) to high levels exceeding 900 mg/dl in comatose patients. The treatment relies on fluid & electrolyte replacement, insulin administration and glucose administration.

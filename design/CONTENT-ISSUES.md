@@ -6,7 +6,7 @@ I have **not** changed these.
 
 | # | File | Issue | Suggested fix |
 |---|---|---|---|
-| N11 | `content/checklists/inr mechanical valves.en.md`, `.de.md`, `hyperkalemia.md` | Not an error: the raw HTML tables carry layout classes from the old theme (`max-w-[100px]`, `w-1/5`, `text-gray-500`, `hover:bg-gray-200`, …). `max-w-[100px]` is what squeezed the first INR column on phones. The new theme ignores width limits inside tables, so nothing needs to change; the classes could be removed later for tidiness. | No action needed. |
+| N11 | `content/checklists/inr mechanical valves.en.md`, `.de.md`, `hyperkalemia.md` | Not an error: the raw HTML tables carried layout classes from the old theme (`max-w-[100px]`, `w-1/5`, `text-gray-500`, …). | Done: old classes removed; number cells marked `class="num"` (centred), row headers `class="rowhead"`. Text unchanged. |
 
 ## Done (approved in the fifth review)
 
@@ -61,3 +61,8 @@ Technical:
 - To do during the migration (the old layout files are replaced anyway): Google custom search embed, the `//vue.min.js` path.
 
 Check: every heading anchor on every page was compared before and after these edits; none changed.
+
+## Cleanup (sixth review)
+
+- Unused front-matter keys `comments:` and `postid:` (comment system) removed from all content files. No visible change.
+- N11 table classes removed, see above.

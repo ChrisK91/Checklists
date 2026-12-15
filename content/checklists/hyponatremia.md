@@ -4,8 +4,6 @@ date: 2023-08-09
 description: Diagnostic and therapeutic approach to hyponatremia
 tags: [checklist, general, endocrinology]
 toc: True
-comments: true
-postid: f975e69f02a0473fa64f8673ce79f1ab
 ---
 
 ## Introduction

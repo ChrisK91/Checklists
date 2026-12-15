@@ -353,8 +353,7 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
 .prose .table-wrap table { margin: 0; border: 0; }
 .prose table small { display: block; color: var(--c-muted); font-size: .8125rem; }
 .prose table th, .prose table td { text-align: left; }
-.prose table td.text-center, .prose table th.text-center { text-align: center; font-variant-numeric: tabular-nums; }
-.prose table .text-right { text-align: right; }
+.prose table .num { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .download { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 0 0 1rem; }
 .notice { border: 1px dashed var(--c-line-strong); border-radius: 8px; padding: 16px; color: var(--c-muted); }
 .lang-alt { margin-top: 24px; font-size: .875rem; color: var(--c-muted); }
