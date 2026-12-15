@@ -38,7 +38,8 @@
 <script>
 /* Calculator helpers, shared by the calculator pages (content/calculators/*.html).
    medist.ok(a, b, …): true if every value is a finite number (empty fields are not).
-   medist.show(ok, value): the value, or a dash while an input is missing.
+   medist.show(ok, value): the value, or a dash while an input is missing;
+     on German pages decimal points in the value are shown as commas.
    x-num="prop": number field bound to prop. Accepts "72.5" and "72,5";
      an empty or unreadable field sets prop to "" (results then show a dash).
    Every .calc gets a "Clear" button that empties its number fields;
@@ -47,7 +48,11 @@
    Fields marked data-keep (product presets) are not cleared. */
 window.medist = {
   ok: function () { return [].every.call(arguments, function (v) { return typeof v === 'number' && isFinite(v); }); },
-  show: function (ok, value) { return ok ? value : '–'; },
+  show: function (ok, value) {
+    if (!ok) return '–';
+    return medist.comma ? String(value).replace(/(\d)\.(\d)/g, '$1,$2') : value;
+  },
+  comma: document.documentElement.lang.indexOf('de') === 0,
   parse: function (s) {
     s = String(s).trim().replace(',', '.');
     return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : '';
@@ -55,7 +60,7 @@ window.medist = {
   clearLabel: {{ i18n "clear" | jsonify | safeJS }}
 };
 document.addEventListener('alpine:init', function () {
-  var comma = document.documentElement.lang.indexOf('de') === 0;
+  var comma = medist.comma;
   Alpine.directive('num', function (el, d, u) {
     var get = u.evaluateLater(d.expression), set = u.evaluateLater(d.expression + ' = __v');
     function write(v) { set(function () {}, { scope: { __v: v } }); }

@@ -2,11 +2,13 @@
 
 ## Open: awaiting your decision
 
-I have **not** changed these.
+None.
 
-| # | File | Issue | Suggested fix |
-|---|---|---|---|
-| N14 | `content/calculators/abg.de.html` | Typo: "Berechnet das **erwartetete** p<sub>a</sub>CO<sub>2</sub> …" | "erwartete" |
+## Done (approved in the seventh review)
+
+| # | File | Change |
+|---|---|---|
+| N14 | `content/calculators/abg.de.html` | "erwartetete" → "erwartete" |
 
 ## Done (approved in the fifth review)
 
