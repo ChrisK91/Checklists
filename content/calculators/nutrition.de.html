@@ -164,12 +164,12 @@ new Vue({
                     return (24 * (this.weightKgIntake - this.hyperhydrationKg)) + " kcal/d, basierend auf dem aktuellen Gewicht";
                 }
                 else if(this.bmi >= 30 && this.bmi < 50){
-                    return (11 * (this.weightKgIntake - this.hyperhydrationKg)) + " bis " + (14 * (this.weightKgIntake - this.hyperhydrationKg))  + "kcal/d, basierend auf dem aktuellen Gewicht";
+                    return (11 * (this.weightKgIntake - this.hyperhydrationKg)) + " bis " + (14 * (this.weightKgIntake - this.hyperhydrationKg))  + " kcal/d, basierend auf dem aktuellen Gewicht";
                 }
                 else if(this.bmi >= 50)
                 {
                     weight = (48.4 + 77 * ((this.height - 150) / 100)).toFixed(2);
-                    return 22 * weight + " bis " + 25 * weight + "kcal/d, basierend auf dem Idealgewicht";
+                    return 22 * weight + " bis " + 25 * weight + " kcal/d, basierend auf dem Idealgewicht";
                 }
             },
             totalCaloriesText75: function(){
@@ -178,12 +178,12 @@ new Vue({
                     return (24 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75 + " kcal/d, basierend auf dem aktuellen Gewicht";
                 }
                 else if(this.bmi >= 30 && this.bmi < 50){
-                    return (11 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75 + " bis " + (14 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75  + "kcal/d, basierend auf dem aktuellen Gewicht";
+                    return (11 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75 + " bis " + (14 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75  + " kcal/d, basierend auf dem aktuellen Gewicht";
                 }
                 else if(this.bmi >= 50)
                 {
                     weight = (48.4 + 77 * ((this.height - 150) / 100)).toFixed(2);
-                    return 22 * weight * 0.75 + " bis " + 25 * weight * 0.75 + "kcal/d, basierend auf dem Idealgewicht";
+                    return 22 * weight * 0.75 + " bis " + 25 * weight * 0.75 + " kcal/d, basierend auf dem Idealgewicht";
                 }
             }
         }

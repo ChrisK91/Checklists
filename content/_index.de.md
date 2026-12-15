@@ -7,6 +7,6 @@ description: Medist ist eine Sammlung von medizinischen Checklisten, Rechnern un
 
 Hier sammle ich eine Reihe von Checklisten und eigene Rechner, die ich im klinischen Alltag nutze. Die Informationen kommen von verschiedenen Artikeln, Büchern und praktischer Erfahrung.
 Natürlich kann die Genauigkeit nicht garantiert werden, weswegen die Listen den Nutzer nicht von seiner Sorgfalt entbinden können.
-Der Quellcode dieser Seite ist auf GitHub über den Button rechts zu erreichen.
+Der Quellcode dieser Seite ist auf GitHub über den GitHub-Link zu erreichen.
 
 Der Name der Seite stammt aus dem Englischen: **med**ical checkl**ist**.

@@ -6,10 +6,15 @@ I have **not** changed these.
 
 | # | File | Issue | Suggested fix |
 |---|---|---|---|
-| N1 | `content/_index.de.md` | "Der Quellcode … ist auf GitHub über den **Button rechts** zu erreichen." The new design has no button on the right. (The English page was fixed as approved.) | "… über den GitHub-Link zu erreichen." |
-| N2 | `content/calculators/nutrition.html`, `nutrition.de.html` | Range results lack a space before the unit: "880 to 1120**kcal/d**" (four places per file). | Add the space. |
-| N3 | `content/checklists/protective_lung_ventilation/index.md` vs `content/calculators/ventilation.html` | The checklist gives predicted body weight as 50 / 45.5 + **0.91** × (height − 152) (ARDSNet). The ventilation calculator, which the checklist links to, uses the Devine factor **0.9**. The difference is under 0.5 kg in the usual height range. | Use 0.91 in the calculator, or 0.9 in the text. (ARDSNet strictly uses 152.4 cm, too.) |
-| N4 | `content/about.md`, `about.de.md` | The Twitter link (`twitter.com/ChrisK91`) is unchanged. | Keep, change to x.com, or remove. |
+| N5 | `content/calculators/nutrition.html`, `nutrition.de.html` | After N3, the ventilation calculator uses 0.91 kg/cm, while the Devine ideal-weight calculator on the nutrition page still uses **0.9**. Both are labelled "Devine formula". | Use 0.91 there too, or leave as is (the nutrition page is not about ventilation). |
+| N6 | `content/perfurate.md`, `perfurate.de.md` | Not an error: the home page PerfuRate section needs a short text. I would add a `description` front-matter field with the first sentence the page already has (EN: "I have created a small application to aid with dose-calculation for infusion pumps. It is available in the Google Play Store."; DE: "Ich habe eine kleine Android-App entwickelt, die bei der Berechnung von Perfusor-Laufraten hilft."). The DE page's sentence also lacks a final full stop ("…über den Play-Store verfügbar"). | Add the field; add the full stop. |
+
+## Done (approved in the third review)
+
+- N1 `_index.de.md`: "… über den GitHub-Link zu erreichen."
+- N2 `nutrition.html`, `nutrition.de.html`: space before "kcal/d" in range results.
+- N3 `ventilation.html`: predicted body weight factor 0.91 (description, comments and code).
+- N4 `about.md`, `about.de.md`: Twitter link removed.
 
 ## Done (approved in the second review)
 

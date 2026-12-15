@@ -164,12 +164,12 @@ new Vue({
                     return (24 * (this.weightKgIntake - this.hyperhydrationKg)) + " kcal/d, based on actual weight";
                 }
                 else if(this.bmi >= 30 && this.bmi < 50){
-                    return (11 * (this.weightKgIntake - this.hyperhydrationKg)) + " to " + (14 * (this.weightKgIntake - this.hyperhydrationKg))  + "kcal/d, based on actual weight";
+                    return (11 * (this.weightKgIntake - this.hyperhydrationKg)) + " to " + (14 * (this.weightKgIntake - this.hyperhydrationKg))  + " kcal/d, based on actual weight";
                 }
                 else if(this.bmi >= 50)
                 {
                     weight = (48.4 + 77 * ((this.height - 150) / 100)).toFixed(2);
-                    return 22 * weight + " to " + 25 * weight + "kcal/d, based on ideal weight";
+                    return 22 * weight + " to " + 25 * weight + " kcal/d, based on ideal weight";
                 }
             },
             totalCaloriesText75: function(){
@@ -178,12 +178,12 @@ new Vue({
                     return (24 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75 + " kcal/d, based on actual weight";
                 }
                 else if(this.bmi >= 30 && this.bmi < 50){
-                    return (11 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75 + " to " + (14 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75  + "kcal/d, based on actual weight";
+                    return (11 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75 + " to " + (14 * (this.weightKgIntake - this.hyperhydrationKg)) * 0.75  + " kcal/d, based on actual weight";
                 }
                 else if(this.bmi >= 50)
                 {
                     weight = (48.4 + 77 * ((this.height - 150) / 100)).toFixed(2);
-                    return 22 * weight * 0.75 + " to " + 25 * weight * 0.75 + "kcal/d, based on ideal weight";
+                    return 22 * weight * 0.75 + " to " + 25 * weight * 0.75 + " kcal/d, based on ideal weight";
                 }
             }
         }

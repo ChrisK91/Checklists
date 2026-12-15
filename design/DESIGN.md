@@ -1,6 +1,6 @@
 # medist.org design toolkit
 
-Status: **revision 2, for approval.** Changes after the first review: Space Grotesk + Inter (self-hosted), extra-bold "med" in the wordmark, a bolder accent, the wave pattern back in the footer, secondary links moved to the footer, and calculators moving to Alpine.js.
+Status: **revision 3, for approval.** Revision 3: lighter "med" in dark mode (own `--c-brand` token), dividers between the home page sections, PerfuRate section with Google Play badge on the home page. Revision 2, after the first review: Space Grotesk + Inter (self-hosted), extra-bold "med" in the wordmark, a bolder accent, the wave pattern back in the footer, secondary links moved to the footer, and calculators moving to Alpine.js.
 The mockup that shows these rules is `design/mockup.html`. Open it directly in a browser; it needs no build step.
 
 ## 1. What the current site already does (the starting point)
@@ -45,6 +45,7 @@ All colours are CSS custom properties, which Tailwind 4 reads through `@theme`. 
 | `--c-line` | `#e5e7eb` gray-200 | `#2d3748` | Hairlines, input borders (inputs use `--c-line-strong`) |
 | `--c-line-strong` | `#9ca3af` gray-400 | `#4b5563` gray-600 | Input borders, list guide lines |
 | `--c-accent` | `#4f46e5` indigo-600 | `#818cf8` indigo-400 | Links, focus ring, active nav/TOC item, "med" in the wordmark. Contrast 6.0:1 on `--c-bg` in both modes |
+| `--c-brand` | `#4f46e5` indigo-600 | `#a5b4fc` indigo-300 | "med" in the wordmark only. Dark value is lighter than the accent: 8.9:1 on the page, 8.0:1 on the header |
 | `--c-accent-soft` | `#eef2ff` indigo-50 | `#1e1b4b` indigo-950 | Selected table row, search highlight |
 | `--c-checklist` | `#166534` green-800 | `#86efac` green-300 | "Checklist" label |
 | `--c-calculator` | `#1e40af` blue-800 | `#93c5fd` blue-300 | "Calculator" label |
@@ -62,7 +63,7 @@ All colours are CSS custom properties, which Tailwind 4 reads through `@theme`. 
 
 The fonts are served from medist.org itself, so the browser sends no request to Google (no GDPR issue). They were taken from the official variable fonts (Google Fonts distribution) and subset to Latin, Latin Extended-A, punctuation, super- and subscripts (CO₂, HCO₃⁻), arrows and math operators (≥ ≤ − × ±). Google's own web subsets leave out these symbols, which the content uses. `font-display: swap` shows text immediately in the fallback font. Licence: SIL Open Font License, copies in `fonts/OFL-*.txt`.
 
-**Wordmark:** `med` in Space Grotesk 700 with an additional 0.035em outline in the same colour (700 is the font's maximum weight; the outline makes it heavier without changing the letter shapes), in the accent colour. `ist` in Space Grotesk 300, ink colour. `.org` in 300, muted.
+**Wordmark:** `med` in Space Grotesk 700 with an additional 0.035em outline in the same colour (700 is the font's maximum weight; the outline makes it heavier without changing the letter shapes), in `--c-brand`. `ist` in Space Grotesk 300, ink colour. `.org` in 300, muted.
 
 | Style | Size (mobile → desktop) | Weight | Line height | Use |
 |---|---|---|---|---|
@@ -102,6 +103,8 @@ Sentence case everywhere. No upper-case text transforms.
 | Input | Label above, unit shown inside the field at the right, 1 px `--c-line-strong` border, 6 px radius, accent focus ring (2 px). Number inputs use `inputmode="decimal"`. |
 | Result | Label, large tabular value, unit, then formula. Results are `<output>` elements, not disabled inputs. |
 | Button | Only one style: outline, text in ink colour. Used for "Reset". |
+| Home page | Intro text, then a full-width hairline. Below, two columns on desktop (≥ 900 px) separated by a vertical hairline: left "Checklists"; right "Calculators", "Recently updated" and "PerfuRate App", separated by horizontal hairlines. On phones the same sections stack, separated by horizontal hairlines. Lists inside a section have no row lines, so the dividers mark only the sections. |
+| PerfuRate section | Heading, the first sentence of `content/perfurate.md` (taken from a new `description` front-matter field, so the text is maintained in the content file), the official Google Play badge (`static/playbutton_english.png` / `playbutton_german.png`, shown at 135 × 40 px), and a link to the medication data page. The footer link stays as well. |
 | Navigation states | Active nav item: ink text with a 3 px accent underline. Active TOC item: accent text and accent left bar. |
 | Download link | Text link with file type and size, for example `Pocket card (PDF, 812 KB)`. |
 | Footer | Dark band with the wave pattern from the old site, fading in from the right edge (fainter on phones). Left: wordmark, "made by me", last modified date. Right: secondary links (About, Links and literature, PerfuRate App, Tags, Source on GitHub). These links were at the bottom of the home page in revision 1. |
