@@ -1,0 +1,33 @@
+{{- /* Related pages, at the end of checklists and calculators.
+   1. Pages listed in the front matter: related: ["/calculators/ventilation"]
+   2. The checklist and calculator on the same subject (same file name, e.g. nutrition.md and nutrition.html)
+   3. Pages that share a subject tag (tags such as "checklist" or "general" do not count)
+   At most five, hidden pages excluded. */ -}}
+{{ $p := . }}
+{{ $generic := slice "checklist" "calculators" "general" "pocketcard" }}
+{{ $mine := complement $generic (.Params.tags | default slice) }}
+{{ $name := .File.ContentBaseName }}
+{{ $explicit := slice }}
+{{ range .Params.related }}{{ with site.GetPage . }}{{ $explicit = $explicit | append . }}{{ end }}{{ end }}
+{{ $same := slice }}
+{{ $topic := slice }}
+{{ range (where site.RegularPages "Params.hidden" "ne" true).ByTitle }}
+  {{ if and (ne .RelPermalink $p.RelPermalink) (or (eq .Section "checklists") (eq .Section "calculators")) }}
+    {{ $n := .File.ContentBaseName }}
+    {{ if or (eq $n $name) (hasPrefix $n (print $name "_")) (hasPrefix $name (print $n "_")) }}
+      {{ $same = $same | append . }}
+    {{ else if and $mine (intersect $mine (.Params.tags | default slice)) }}
+      {{ $topic = $topic | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $all := slice }}
+{{ range (union (union $explicit $same) $topic) }}{{ if ne .RelPermalink $p.RelPermalink }}{{ $all = $all | append . }}{{ end }}{{ end }}
+{{ with first 5 $all }}
+<aside class="related" aria-labelledby="related-title">
+  <h2 id="related-title">{{ i18n "related" }}</h2>
+  <ul class="index">
+    {{ range . }}{{ partial "item.html" (dict "page" . "showType" true) }}{{ end }}
+  </ul>
+</aside>
+{{ end }}

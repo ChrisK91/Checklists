@@ -1,0 +1,26 @@
+{{- /* Section lists (Checklists, Calculators), the tag overview and each tag's page. */ -}}
+{{ define "main" }}
+<div class="measure">
+  <header class="page-head list-head">
+    {{ if eq .Kind "taxonomy" }}
+      <h1>{{ i18n "tags" | humanize }}</h1>
+      <p class="lead">{{ i18n "browseByTag" }}</p>
+    {{ else if eq .Kind "term" }}
+      <p class="eyebrow"><a href="{{ .Parent.RelPermalink }}">{{ i18n "tags" | humanize }}</a></p>
+      <h1>{{ .Title | i18n | default .Title | humanize }}</h1>
+      <p class="lead">{{ i18n "browseTag" (.Title | i18n | default .Title) }}</p>
+    {{ else }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+    {{ end }}
+  </header>
+  <ul class="index">
+  {{ if eq .Kind "taxonomy" }}
+    {{ range .Data.Terms.Alphabetical }}<li><a class="item" href="{{ .Page.RelPermalink }}"><span class="row"><span class="t">{{ .Page.Title | i18n | default .Page.Title | humanize }}</span><span class="count">{{ .Count }}</span></span></a></li>{{ end }}
+  {{ else }}
+    {{ $showType := eq .Kind "term" }}
+    {{ range (where .RegularPages "Params.hidden" "ne" true).ByTitle }}{{ partial "item.html" (dict "page" . "showType" $showType) }}{{ end }}
+  {{ end }}
+  </ul>
+</div>
+{{ end }}

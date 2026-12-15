@@ -1,0 +1,7 @@
+{{- /* One entry in a page list: title, type label (in mixed lists) and description. */ -}}
+{{ $p := .page }}
+<li><a class="item" href="{{ $p.RelPermalink }}">
+  <span class="t">{{ $p.Title }}</span>
+  {{ if .showType }}{{ if eq $p.Section "calculators" }}<span class="kind type-calculator">{{ i18n "calculators" | humanize }}</span>{{ else if eq $p.Section "checklists" }}<span class="kind type-checklist">{{ i18n "checklist" | humanize }}</span>{{ end }}{{ end }}
+  {{ with $p.Description }}<span class="d">{{ . }}</span>{{ end }}
+</a></li>

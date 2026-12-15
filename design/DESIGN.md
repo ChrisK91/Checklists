@@ -114,17 +114,18 @@ Sentence case everywhere. No upper-case text transforms.
 - Interface text is short and literal: "Contents", "Updated", "Search", "Reset". No taglines, no marketing phrasing, no emoji.
 - The template adds no content of its own other than navigation labels and dates. All medical text stays exactly as written in `content/`.
 
-## 8. Technical stack (planned)
+## 8. Technical stack
 
-- Hugo extended, updated from 0.145 to the current release, using Hugo's built-in `css.TailwindCSS` pipe (Tailwind 4 CLI). PostCSS, autoprefixer, postcss-import and PurgeCSS are removed.
-- Tailwind 4 with `@tailwindcss/typography` (customised to the tokens above) and the CSS-first `@theme` configuration. `@tailwindcss/forms` is replaced by the small input styles defined in the theme.
-- Theme stays a separate folder (`themes/medist/`), split into `baseof`, partials (`head`, `header`, `footer`, `page-head`, `toc`, `search`, `analytics`) and page layouts.
-- Umami analytics stays exactly as it is now (same script URL, website ID, `data-do-not-track`). Google Analytics and the Google custom search embed are removed.
-- Calculators: ported from Vue 2 to **Alpine.js 3** (20 KB gzipped; Vue 2 is end-of-life, Vue 3 would be 64 KB, petite-vue is unmaintained since 2022). Alpine is installed through npm, mounted into Hugo's assets and fingerprinted, and loaded only on pages with `calculator: true` (the existing `vue: true` front matter keeps working). Other pages load no JavaScript except the search script. Formulas and default values are copied unchanged.
-- Fonts live in `themes/medist/static/fonts/` and are preloaded in `<head>`.
-- Staticman and the comment partials are removed (`staticman.yml`, `data/comments/`, comment templates, i18n strings).
-- Lunr search stays (client-side, offline index).
-- All existing URLs are kept. A build check compares the generated file list with the current site's.
+- Hugo 0.172.3 (CI and local), Node.js 22 in CI. Tailwind CSS 4.3 runs through Hugo's `css.TailwindCSS` (needs the `tailwindcss` and `@tailwindcss/cli` npm packages). PostCSS, autoprefixer, postcss-import, PurgeCSS, `@tailwindcss/forms` and `@tailwindcss/typography` are removed; the article styles are written against the tokens in `themes/medist/assets/css/main.css`.
+- Tailwind scans only the theme's templates and scripts (`@import "tailwindcss" source(none)` plus `@source`), so old utility classes left in content files are not generated and cannot interfere.
+- Theme: `themes/medist/`, using Hugo's current template layout (`layouts/*.html`, `_partials/`, `_shortcodes/`, `_markup/`). The file list is in `themes/medist/README.md`.
+- Umami analytics unchanged (same script URL, website ID, `data-do-not-track`). Google Analytics and the Google custom search embed are removed.
+- Calculators: Alpine.js 3.17 from npm, fingerprinted, loaded only on calculator pages (`layout: noprose`). Formulas and default values are unchanged; an automated comparison of the old Vue and new Alpine versions over 14,100 random inputs gave identical results.
+- One small script (`site.js`) on every page: search, table switch, contents highlighting. lunr is loaded only when someone searches. The search index now includes the page text.
+- Fonts: `themes/medist/static/fonts/`, preloaded.
+- Staticman removed (`staticman.yml`, `data/comments/`, comment templates and strings).
+- Hugo now refuses HTML content files unless allowed; `config.toml` allows them (`[security] allowContent`) because the calculators are HTML.
+- All existing page URLs are kept (checked against the old build's file list). Removed: the old theme's own script files (`/vue.min.js`, `/alpine.min.js`, `/lunr.js`) and the old stylesheet. Heading anchors are kept; only the `#comments` anchor of the removed comment sections is gone.
 
 ## Print
 

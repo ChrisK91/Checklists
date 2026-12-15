@@ -1,0 +1,9 @@
+{{- /* Calculator pages (front matter: layout: noprose). The content file holds the
+   calculator markup and its Alpine.js component; Alpine is loaded in head.html. */ -}}
+{{ define "main" }}
+<div class="measure calc-page">
+  {{ partial "page-head.html" . }}
+  <div class="calc-content">{{ .Content }}</div>
+  {{ partial "related.html" . }}
+</div>
+{{ end }}

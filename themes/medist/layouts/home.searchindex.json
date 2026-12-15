@@ -1,0 +1,18 @@
+{{- /* Search index for lunr (search.json, de/search.json). The page text is included so that
+   terms inside a checklist are found, not only titles and descriptions. */ -}}
+{{- $entries := slice -}}
+{{- range site.RegularPages -}}
+  {{- if not .Params.hidden -}}
+    {{- $entries = $entries | append (dict
+      "uri" .RelPermalink
+      "title" .Title
+      "description" .Description
+      "type" (i18n .Type)
+      "section" .Section
+      "categories" .Params.categories
+      "tags" .Params.tags
+      "content" (.Plain | htmlUnescape)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $entries | jsonify -}}

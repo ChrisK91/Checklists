@@ -5,10 +5,9 @@ description: Assessment and treatment of hyperkalemia.
 tags: [checklist, general, endocrinology]
 toc: True
 comments: true
-postid: 4bd066b6a63a48888c26df486552d0df
 ---
 
-Hyperkalemia is a common clinical problem, caused by the inability to excrete potassium due to renal impairment or drugs. The therapy is ultimately to increase potassium excretion, either via medications or by dialysis. The first cause of action however, is to shift the potassium into the cells.
+Hyperkalemia is a common clinical problem, caused by the inability to excrete potassium due to renal impairment or drugs. The therapy is ultimately to increase potassium excretion, either via medications or by dialysis. The first course of action, however, is to shift the potassium into the cells.
 
 ## General
 

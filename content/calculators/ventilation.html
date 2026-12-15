@@ -3,84 +3,64 @@ title: Ventilation Calculators
 date: 2021-09-29
 description: Calculate the Vt for a given weight.
 tags: [calculators, general, ventilation]
-vue: true
 layout: noprose
 ---
-<div id='app'>
-    <h2 class="mt-4 mb-2 text-2xl">Tidal volume calculator</h2>
-    <form class="p-2 mt-2 border shadow">
-        <p class="m-2 text-gray-600">Calculates the ideal weight, based on the Devine formula <i>50 kg (female 45.5 kg) + 0.91 kg * (height - 152 cm)</i>. The result is used to calculate Vt.</p>
-        <div class="md:grid md:grid-cols-3 xl:grid-cols-3">
-            <div class="m-2">
-                <label for="height2">height (cm)</label>
-                <input class="w-full" id="heigth2" type="number" placeholder="height" v-model.number="height" />
+<div x-data="ventilationCalc()">
+    <section class="calc">
+        <h2>Tidal volume calculator</h2>
+        <p class="desc">Calculates the ideal weight, based on the Devine formula <i>50 kg (female 45.5 kg) + 0.91 kg * (height - 152 cm)</i>. The result is used to calculate Vt.</p>
+        <div class="fields">
+            <div class="field">
+                <label for="height2">height</label>
+                <div class="input"><input id="height2" type="number" inputmode="decimal" x-model.number="height"><span class="unit">cm</span></div>
             </div>
-            <div class="m-2">
-                <span class="label">Sex</label>
-                <div class="flex content-center w-full h-12">
-                    <label class="inline-flex items-center">
-                        <input type="radio" class="form-radio" name="sex" value="male" checked v-model="sex">
-                        <span class="ml-2 text-base font-normal">male</span>
-                    </label>
-                    <label class="inline-flex items-center ml-6">
-                        <input type="radio" class="form-radio" name="sex" value="female" v-model="sex">
-                        <span class="ml-2 text-base font-normal">female</span>
-                    </label>
+            <div class="field">
+                <span class="label">Sex</span>
+                <div class="radios">
+                    <label><input type="radio" name="sex" value="male" x-model="sex"> male</label>
+                    <label><input type="radio" name="sex" value="female" x-model="sex"> female</label>
                 </div>
             </div>
-
-            <div class="m-2">
-                <label for="weightKg2">weight (kg)</label>
-                <input class="w-full bg-indigo-200" id="weightKg2" type="number" placeholder="weight" v-model.number="weightDevineKg" disabled />
-            </div>
         </div>
-
-        <hr class="mx-2 mt-6 mb-4">
-
-        <div class="md:grid md:grid-cols-2">
-            <div class="m-2">
-                <label for="weightKg2">initial Vt (8ml/kg)</label>
-                <input class="w-full bg-indigo-200" id="weightKg2" type="text" placeholder="weight" v-model="initialVt" disabled />
-            </div>
-            <div class="m-2">
-                <label for="weightKg2">goal Vt (6ml/kg)</label>
-                <input class="w-full bg-indigo-200" id="weightKg2" type="text" placeholder="weight" v-model="goalVt" disabled />
-            </div>
+        <div class="results result-grid">
+            <div class="result"><span class="name">weight</span><output class="value"><span x-text="medist.show(valid, weightDevineKg)"></span><small x-show="valid">kg</small></output></div>
+            <div class="result"><span class="name">initial Vt (8ml/kg)</span><output class="value" x-text="medist.show(valid, initialVt)"></output></div>
+            <div class="result"><span class="name">goal Vt (6ml/kg)</span><output class="value" x-text="medist.show(valid, goalVt)"></output></div>
         </div>
-    </form>
+    </section>
 </div>
 
 <script>
-new Vue({
-    el:'#app',
-    data : {
-            height : 165,
-            sex : "male"
-     },
-    computed: {
-            weightDevineKg: function(){
-                // male: 50 kg + 0.91 kg * (height - 152 cm)
-                // female: 45.5 kilograms + 0.91 kilograms × (height − 152)
-                val = 0;
+function ventilationCalc() {
+    return {
+        height: 165,
+        sex: "male",
+        get valid() {
+            return medist.ok(this.height);
+        },
+        get weightDevineKg() {
+            // male: 50 kg + 0.91 kg * (height - 152 cm)
+            // female: 45.5 kilograms + 0.91 kilograms × (height − 152)
+            var val = 0;
 
-                switch (this.sex) {
-                    case "male":                       
-                            val = (50 + 0.91 * (this.height - 152)).toFixed(2);
-                        break;
-                    case "female":                       
-                            val = (45.5 + 0.91 * (this.height - 152)).toFixed(2);
-                        break;
-                    default:
-                        break;
-                }
-                return val;
-            },
-            initialVt: function(){
-                return (this.weightDevineKg * 8).toFixed(2).toString() + " ml";
-            },
-            goalVt: function(){
-                return (this.weightDevineKg * 6).toFixed(2).toString() + " ml";
+            switch (this.sex) {
+                case "male":
+                    val = (50 + 0.91 * (this.height - 152)).toFixed(2);
+                    break;
+                case "female":
+                    val = (45.5 + 0.91 * (this.height - 152)).toFixed(2);
+                    break;
+                default:
+                    break;
             }
+            return val;
+        },
+        get initialVt() {
+            return (this.weightDevineKg * 8).toFixed(2).toString() + " ml";
+        },
+        get goalVt() {
+            return (this.weightDevineKg * 6).toFixed(2).toString() + " ml";
         }
-});
+    };
+}
 </script>
