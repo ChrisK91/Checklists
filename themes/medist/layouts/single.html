@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ $toc := and .Params.toc (gt (len .Fragments.Headings) 0) }}
+<div class="{{ if $toc }}with-toc{{ else }}measure{{ end }}">
+  <article class="measure">
+    {{ partial "page-head.html" . }}
+    {{ if $toc }}
+    {{- /* Phones and tablets: a "Contents" bar that stays at the top while reading and names the current section. */}}
+    <details class="toc-mobile" id="toc-mobile">
+      <summary><span class="toc-label">{{ i18n "toc" }}</span><span class="toc-current"></span></summary>
+      {{ .TableOfContents }}
+    </details>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{ partial "related.html" . }}
+  </article>
+  {{ if $toc }}
+  <aside class="toc" aria-label="{{ i18n "toc" }}">
+    <h2>{{ i18n "toc" }}</h2>
+    {{ .TableOfContents }}
+    {{- /* Written in the language of the translation, for readers of that language. */}}
+    {{ range .Translations }}<p class="lang-alt" lang="{{ .Language.Lang }}">{{ if eq .Language.Lang "de" }}Auch auf <a href="{{ .RelPermalink }}" hreflang="de">Deutsch</a>{{ else }}Also in <a href="{{ .RelPermalink }}" hreflang="en">English</a>{{ end }}</p>{{ end }}
+  </aside>
+  {{ end }}
+</div>
+{{ end }}

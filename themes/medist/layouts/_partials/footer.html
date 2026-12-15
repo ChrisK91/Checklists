@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      {{ partial "wordmark.html" . }}
+      <p>{{ i18n "madeBy" | safeHTML }}{{ if and .IsPage (not .Lastmod.IsZero) }} · {{ i18n "lastModified" }} {{ .Lastmod | time.Format ":date_long" }}{{ end }}</p>
+    </div>
+    <nav aria-label="{{ i18n "moreNav" }}">
+      {{ range slice "/about" "/links" "/perfurate" "/tags" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ if eq .Kind "taxonomy" }}{{ i18n "tags" | humanize }}{{ else if eq .File.ContentBaseName "perfurate" }}{{ i18n "perfurate" }}{{ else }}{{ .Title }}{{ end }}</a>{{ end }}{{ end }}
+      <a href="https://github.com/ChrisK91/Checklists">{{ i18n "sourceOnGitHub" }}</a>
+    </nav>
+  </div>
+</footer>

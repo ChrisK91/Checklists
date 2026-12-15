@@ -1,14 +1,12 @@
 ---
 title: Hyperkalemia
 date: 2021-09-12
-description: Hyperkalemia is a common clinical problem, caused by the inability to excrete potassium due to renal impairment or drugs. The therapy is ultimately to increase potassium excretion, either via medications or by dialysis
+description: Assessment and treatment of hyperkalemia.
 tags: [checklist, general, endocrinology]
 toc: True
-comments: true
-postid: 4bd066b6a63a48888c26df486552d0df
 ---
 
-Hyperkalemia is a common clinical problem, caused by the inability to excrete potassium due to renal impairment or drugs. The therapy is ultimately to increase potassium excretion, either via medications or by dialysis. The first cause of action however, is to shift the potassium into the cells.
+Hyperkalemia is a common clinical problem, caused by the inability to excrete potassium due to renal impairment or drugs. The therapy is ultimately to increase potassium excretion, either via medications or by dialysis. The first course of action, however, is to shift the potassium into the cells.
 
 ## General
 
@@ -27,41 +25,41 @@ Hyperkalemia is a common clinical problem, caused by the inability to excrete po
 Different strategies exist to assess the severity of hyperkalemia, using combinations of potassium levels, cardiac abnormalities and comorbidities. A non-complete combination of different sources follows
 
 {{< html >}}
-<table class="table-fixed">
+<table>
     <thead>
     <tr>
-        <th class="w-1/5 text-right">Severity</th>
+        <th style="text-align: right">Severity</th>
         <th>Criteria</th>
     </tr>
     </thead>
     <tr>
-        <td class="text-right">mild</td>
+        <td style="text-align: right">mild</td>
         <td>
-        <ul class="p-0 m-0">
-            <li class="py-0 my-0">K < 5.5 &ndash; 5.9 mmol/l</li>
-            <li class="py-0 my-0">no ECG changes</li>
-            <li class="py-0 my-0">no renal disease</li>
+        <ul>
+            <li>K 5.5 &ndash; 5.9 mmol/l</li>
+            <li>no ECG changes</li>
+            <li>no renal disease</li>
         </ul>
         </td>
     </tr>
     <tr>
-        <td class="text-right">moderate</td>
+        <td style="text-align: right">moderate</td>
         <td>
-        <ul class="p-0 m-0">
-            <li class="py-0 my-0">K 5.5 &ndash; 6.5 mmol/l</li>
-            <li class="py-0 my-0">no ECG changes</li>
-            <li class="py-0 my-0">renal impairment (oliguria, end-stage renal disease)</li>
+        <ul>
+            <li>K 5.5 &ndash; 6.5 mmol/l</li>
+            <li>no ECG changes</li>
+            <li>renal impairment (oliguria, end-stage renal disease)</li>
         </ul>
         </td>
     </tr>
     <tr>
-        <td class="text-right">severe, hyperkalemic emergency</td>
+        <td style="text-align: right">severe, hyperkalemic emergency</td>
         <td>
-        <ul class="p-0 m-0">
-            <li class="py-0 my-0">K > 6.5 mmol/l, or > 5.5. mmol/ with the following:</li>
-            <li class="py-0 my-0"><b>any</b> ECG changes</li>
-            <li class="py-0 my-0"><b>any</b> significant renal impairment</li>
-            <li class="py-0 my-0">ongoing tissue breakdown, ongoing potassium absorption (e.g. gi-bleeding) </li>
+        <ul>
+            <li>K > 6.5 mmol/l, or > 5.5 mmol/l with the following:</li>
+            <li><b>any</b> ECG changes</li>
+            <li><b>any</b> significant renal impairment</li>
+            <li>ongoing tissue breakdown, ongoing potassium absorption (e.g. gi-bleeding) </li>
         </ul>
         </td>
     </tr>

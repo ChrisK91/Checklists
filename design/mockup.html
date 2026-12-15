@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>medist.org – design mockup</title>
+<style>
+/* ---------- Fonts (self-hosted, SIL OFL; see fonts/OFL-*.txt) ---------- */
+@font-face { font-family: "Inter"; src: url("fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-italic-var.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-var.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+/* ---------- Tokens (become @theme variables in Tailwind 4) ---------- */
+:root {
+  color-scheme: light;
+  --c-bg: #f9fafb;
+  --c-surface: #ffffff;
+  --c-ink: #111827;
+  --c-text: #1f2937;
+  --c-muted: #4b5563;
+  --c-line: #e5e7eb;
+  --c-line-strong: #9ca3af;
+  --c-accent: #4f46e5;
+  --c-accent-soft: #eef2ff;
+  --c-brand: #4f46e5;
+  --c-checklist: #166534;
+  --c-calculator: #1e40af;
+  --c-warn: #92400e;
+  --c-warn-bg: #fffbeb;
+  --c-danger: #991b1b;
+  --c-danger-bg: #fef2f2;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 28' width='56' height='28'%3E%3Cpath fill='%23000' d='M56 26v2h-7.75c2.3-1.27 4.94-2 7.75-2zm-26 2a2 2 0 1 0-4 0h-4.09A25.98 25.98 0 0 0 0 16v-2c.67 0 1.34.02 2 .07V14a2 2 0 0 0-2-2v-2a4 4 0 0 1 3.98 3.6 28.09 28.09 0 0 1 2.8-3.86A8 8 0 0 0 0 6V4a9.99 9.99 0 0 1 8.17 4.23c.94-.95 1.96-1.83 3.03-2.63A13.98 13.98 0 0 0 0 0h7.75c2 1.1 3.73 2.63 5.1 4.45 1.12-.72 2.3-1.37 3.53-1.93A20.1 20.1 0 0 0 14.28 0h2.7c.45.56.88 1.14 1.29 1.74 1.3-.48 2.63-.87 4-1.15-.11-.2-.23-.4-.36-.59H26v.07a28.4 28.4 0 0 1 4 0V0h4.09l-.37.59c1.38.28 2.72.67 4.01 1.15.4-.6.84-1.18 1.3-1.74h2.69a20.1 20.1 0 0 0-2.1 2.52c1.23.56 2.41 1.2 3.54 1.93A16.08 16.08 0 0 1 48.25 0H56c-4.58 0-8.65 2.2-11.2 5.6 1.07.8 2.09 1.68 3.03 2.63A9.99 9.99 0 0 1 56 4v2a8 8 0 0 0-6.77 3.74c1.03 1.2 1.97 2.5 2.79 3.86A4 4 0 0 1 56 10v2a2 2 0 0 0-2 2.07 28.4 28.4 0 0 1 2-.07v2c-9.2 0-17.3 4.78-21.91 12H30zM7.75 28H0v-2c2.81 0 5.46.73 7.75 2zM56 20v2c-5.6 0-10.65 2.3-14.28 6h-2.7c4.04-4.89 10.15-8 16.98-8zm-39.03 8h-2.69C10.65 24.3 5.6 22 0 22v-2c6.83 0 12.94 3.11 16.97 8zm15.01-.4a28.09 28.09 0 0 1 2.8-3.86 8 8 0 0 0-13.55 0c1.03 1.2 1.97 2.5 2.79 3.86a4 4 0 0 1 7.96 0zm14.29-11.86c1.3-.48 2.63-.87 4-1.15a25.99 25.99 0 0 0-44.55 0c1.38.28 2.72.67 4.01 1.15a21.98 21.98 0 0 1 36.54 0zm-5.43 2.71c1.13-.72 2.3-1.37 3.54-1.93a19.98 19.98 0 0 0-32.76 0c1.23.56 2.41 1.2 3.54 1.93a15.98 15.98 0 0 1 25.68 0zm-4.67 3.78c.94-.95 1.96-1.83 3.03-2.63a13.98 13.98 0 0 0-22.4 0c1.07.8 2.09 1.68 3.03 2.63a9.99 9.99 0 0 1 16.34 0z'%3E%3C/path%3E%3C/svg%3E");
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --c-bg: #111827; --c-surface: #1a2230; --c-ink: #f3f4f6; --c-text: #d1d5db;
+    --c-muted: #9ca3af; --c-line: #2d3748; --c-line-strong: #4b5563;
+    --c-accent: #818cf8; --c-accent-soft: #1e1b4b; --c-brand: #a5b4fc;
+    --c-checklist: #86efac; --c-calculator: #93c5fd;
+    --c-warn: #fcd34d; --c-warn-bg: #2a2110; --c-danger: #fca5a5; --c-danger-bg: #2a1414;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #111827; --c-surface: #1a2230; --c-ink: #f3f4f6; --c-text: #d1d5db;
+  --c-muted: #9ca3af; --c-line: #2d3748; --c-line-strong: #4b5563;
+  --c-accent: #818cf8; --c-accent-soft: #1e1b4b; --c-brand: #a5b4fc;
+  --c-checklist: #86efac; --c-calculator: #93c5fd;
+  --c-warn: #fcd34d; --c-warn-bg: #2a2110; --c-danger: #fca5a5; --c-danger-bg: #2a1414;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--c-bg); color: var(--c-text);
+  font: 400 1rem/1.6 var(--font-sans);
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+@media (min-width: 768px) { body { font-size: 1.0625rem; } }
+a { color: var(--c-accent); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: 2px; }
+strong, b { color: var(--c-ink); font-weight: 650; }
+sub, sup { line-height: 0; }
+
+/* ---------- Review bar (mockup only, not part of the design) ---------- */
+.review {
+  font: 13px/1.4 var(--font-sans); background: #fde68a; color: #1f2937;
+  padding: 6px 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
+  border-bottom: 1px solid #d97706;
+}
+.review b { color: #1f2937; }
+.review button { font: inherit; padding: 2px 8px; border: 1px solid #b45309; background: #fffbeb; color: #1f2937; border-radius: 4px; cursor: pointer; }
+.review button[aria-pressed="true"] { background: #1f2937; color: #fff; border-color: #1f2937; }
+.review .grp { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+
+/* ---------- Header ---------- */
+.site-header { background: var(--c-surface); border-bottom: 1px solid var(--c-line); }
+@media (min-width: 1024px) { .site-header { position: sticky; top: 0; z-index: 10; } }
+.site-header .inner {
+  max-width: 72rem; margin: 0 auto; padding: 0 16px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 24px;
+  min-height: 56px;
+}
+.brand { font-family: var(--font-head); color: var(--c-ink); text-decoration: none; font-size: 1.375rem; letter-spacing: -.01em; font-weight: 300; line-height: 1; }
+.brand b { font-weight: 700; color: var(--c-brand); -webkit-text-stroke: .035em var(--c-brand); letter-spacing: .04em; }
+.brand span { color: var(--c-muted); }
+.nav { display: flex; gap: 4px; grid-column: 1 / -1; grid-row: 2; margin: 0 -8px; overflow-x: auto; }
+.nav a, .lang a, .lang span {
+  color: var(--c-text); text-decoration: none; padding: 8px; font-size: .9375rem; white-space: nowrap;
+  min-height: 40px; display: inline-flex; align-items: center;
+}
+.nav a:hover, .lang a:hover { color: var(--c-accent); text-decoration: underline; }
+.nav a[aria-current="page"] { color: var(--c-ink); font-weight: 600; box-shadow: inset 0 -3px 0 var(--c-accent); }
+.tools { display: flex; align-items: center; gap: 8px; justify-self: end; grid-column: 3; }
+.search input {
+  font: inherit; font-size: .9375rem; width: 15rem; height: 36px; padding: 0 10px;
+  background: var(--c-bg); color: var(--c-ink); border: 1px solid var(--c-line-strong); border-radius: 6px;
+}
+.search input::placeholder { color: var(--c-muted); }
+.search-link { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--c-text); }
+.lang { display: flex; align-items: center; font-size: .9375rem; }
+.lang span[aria-current] { color: var(--c-ink); font-weight: 600; }
+.lang .sep { color: var(--c-line-strong); padding: 0 2px; min-height: 0; }
+.lang a, .lang span { padding: 8px 4px; }
+@media (max-width: 767px) { .search { display: none; } }
+@media (min-width: 768px) {
+  .search-link { display: none; }
+  .nav { grid-column: 2; grid-row: 1; margin: 0; }
+}
+
+/* ---------- Layout ---------- */
+main { flex: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 24px 16px 64px; }
+@media (min-width: 768px) { main { padding-top: 40px; } }
+.with-toc { display: block; }
+@media (min-width: 1024px) {
+  .with-toc { display: grid; grid-template-columns: minmax(0, 42rem) 14rem; gap: 64px; justify-content: center; }
+}
+.measure { max-width: 42rem; margin: 0 auto; }
+.with-toc .measure { margin: 0; }
+
+/* ---------- Page head ---------- */
+.eyebrow { font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--c-muted); margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.eyebrow .type-checklist { color: var(--c-checklist); }
+.eyebrow .type-calculator { color: var(--c-calculator); }
+.eyebrow a { color: var(--c-muted); font-weight: 400; text-decoration: none; }
+.eyebrow a:hover { color: var(--c-accent); text-decoration: underline; }
+h1 { font-family: var(--font-head); color: var(--c-ink); font-size: 1.875rem; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; margin: 0 0 8px; }
+@media (min-width: 768px) { h1 { font-size: 2.25rem; } }
+.lead { color: var(--c-muted); font-size: 1.0625rem; line-height: 1.5; margin: 0 0 8px; }
+@media (min-width: 768px) { .lead { font-size: 1.125rem; } }
+.meta { color: var(--c-muted); font-size: .875rem; margin: 0; }
+.page-head { padding-bottom: 20px; margin-bottom: 8px; border-bottom: 1px solid var(--c-line); }
+
+/* ---------- Mobile TOC ---------- */
+details.toc-mobile { margin: 0 0 8px; border-bottom: 1px solid var(--c-line); }
+details.toc-mobile summary { cursor: pointer; padding: 10px 0; font-size: .875rem; font-weight: 600; color: var(--c-ink); list-style-position: inside; }
+details.toc-mobile ol { margin: 0 0 12px; }
+@media (min-width: 1024px) { details.toc-mobile { display: none; } }
+
+/* ---------- Desktop TOC ---------- */
+.toc { display: none; }
+@media (min-width: 1024px) {
+  .toc { display: block; position: sticky; top: 88px; align-self: start; font-size: .875rem; }
+}
+.toc h2 { font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--c-muted); margin: 0 0 8px; border: 0; padding: 0; }
+.toc ol, details.toc-mobile ol { list-style: none; padding: 0; }
+.toc ol { margin: 0; border-left: 1px solid var(--c-line); }
+.toc li a, details.toc-mobile li a { display: block; padding: 4px 0 4px 12px; color: var(--c-text); text-decoration: none; line-height: 1.35; }
+.toc li a { margin-left: -1px; border-left: 2px solid transparent; }
+.toc li a:hover, details.toc-mobile li a:hover { color: var(--c-accent); }
+.toc li a.active { color: var(--c-accent); border-left-color: var(--c-accent); font-weight: 600; }
+.toc .aside-meta { margin-top: 24px; color: var(--c-muted); line-height: 1.5; }
+.toc .aside-meta a { color: var(--c-muted); }
+
+/* ---------- Prose ---------- */
+.prose > :first-child { margin-top: 0; }
+.prose h2 {
+  font-family: var(--font-head); color: var(--c-ink); font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em;
+  margin: 2.25rem 0 .75rem; padding-top: 1.25rem; border-top: 1px solid var(--c-line);
+}
+.prose h2:first-child { border-top: 0; padding-top: 0; margin-top: 1.25rem; }
+.prose h3 { font-family: var(--font-head); color: var(--c-ink); font-size: 1.125rem; line-height: 1.3; font-weight: 600; margin: 1.75rem 0 .5rem; }
+.prose p { margin: 0 0 1rem; }
+.prose ul, .prose ol { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.45; }
+.prose li { margin: .3rem 0; padding-left: .125rem; }
+.prose li::marker { color: var(--c-line-strong); }
+.prose ul ul, .prose ol ul, .prose ul ol {
+  margin: .3rem 0 .4rem -.75rem; padding-left: 1.75rem; border-left: 1px solid var(--c-line);
+}
+.prose ul ul li::marker { content: "– "; }
+.prose code { font-family: var(--font-mono); font-size: .875em; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0 0 1.25rem; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-surface); }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.4; }
+th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--c-line); }
+thead th { background: var(--c-bg); color: var(--c-ink); font-weight: 600; vertical-align: bottom; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td small, th small { display: block; color: var(--c-muted); font-size: .8125rem; font-weight: 400; margin-top: 2px; }
+.prose td ul { margin: 0; padding-left: 1rem; }
+.prose td li { margin: 0 0 .15rem; }
+th.rowhead, td.rowhead { border-right: 1px solid var(--c-line); }
+tbody tr:hover td { background: var(--c-accent-soft); }
+
+/* Callouts */
+.callout { border-left: 3px solid currentColor; padding: 10px 14px; margin: 0 0 1.25rem; border-radius: 0 6px 6px 0; font-size: .9375rem; }
+.callout p { margin: 0; color: var(--c-text); }
+.callout .callout-title { display: block; font-weight: 600; font-size: .8125rem; letter-spacing: .02em; margin-bottom: 2px; }
+.callout.warn { color: var(--c-warn); background: var(--c-warn-bg); }
+.callout.danger { color: var(--c-danger); background: var(--c-danger-bg); }
+.callout.note { color: var(--c-accent); background: var(--c-accent-soft); }
+
+/* Download link */
+.download { display: inline-flex; gap: 8px; align-items: baseline; }
+.download .filemeta { color: var(--c-muted); font-size: .875rem; }
+
+/* Checklist checkbox (shortcode) */
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.check input { margin-top: .3em; }
+input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-color: var(--c-accent); flex: none; }
+
+/* ---------- Index lists (home, section lists) ---------- */
+.index { list-style: none; margin: 0; padding: 0; }
+.index li { border-bottom: 1px solid var(--c-line); }
+.index li:last-child { border-bottom: 0; }
+.index a.item { display: block; padding: 10px 0; text-decoration: none; }
+.index .t { color: var(--c-ink); font-weight: 600; display: block; line-height: 1.35; }
+.index a.item:hover .t { color: var(--c-accent); text-decoration: underline; }
+.index .d { color: var(--c-muted); font-size: .9375rem; line-height: 1.45; display: block; margin-top: 2px; }
+.index .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.index time { color: var(--c-muted); font-size: .875rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.home-grid { display: grid; border-top: 1px solid var(--c-line); }
+.hsec { padding: 24px 0 28px; }
+.hsec + .hsec, .hcol + .hcol .hsec:first-child { border-top: 1px solid var(--c-line); }
+@media (min-width: 900px) {
+  .home-grid { grid-template-columns: 1fr 1fr; }
+  .hcol:first-child { padding-right: 48px; }
+  .hcol + .hcol { border-left: 1px solid var(--c-line); padding-left: 48px; }
+  .hcol + .hcol .hsec:first-child { border-top: 0; }
+}
+.index.compact li { border-bottom: 0; }
+.index.compact a.item { padding: 7px 0; }
+.app p { margin: 4px 0 16px; }
+.app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.app-row img { display: block; height: 40px; width: auto; }
+.section-title { font-family: var(--font-head); font-size: 1.25rem; color: var(--c-ink); font-weight: 650; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+.section-title a { font-family: var(--font-sans); font-size: .875rem; font-weight: 400; }
+.section-title .type-checklist { color: var(--c-checklist); }
+.section-title .type-calculator { color: var(--c-calculator); }
+.intro { max-width: 42rem; margin-bottom: 32px; }
+.intro p { margin: 0 0 .75rem; }
+
+/* ---------- Calculator ---------- */
+.calc { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 8px; padding: 20px; margin: 0 0 28px; }
+@media (max-width: 480px) { .calc { padding: 16px; margin-left: -4px; margin-right: -4px; } }
+.calc h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 1.25rem; }
+.calc .desc { color: var(--c-muted); font-size: .9375rem; margin: 0 0 16px; }
+.fields { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.field label, .field .label { display: block; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--c-ink); margin-bottom: 6px; }
+.input { position: relative; display: flex; align-items: center; }
+.input input {
+  font: inherit; font-variant-numeric: tabular-nums; width: 100%; height: 44px; padding: 0 64px 0 12px;
+  background: var(--c-bg); color: var(--c-ink); border: 1px solid var(--c-line-strong); border-radius: 6px;
+}
+.input input:focus { outline: 2px solid var(--c-accent); outline-offset: 0; border-color: var(--c-accent); }
+.input .unit { position: absolute; right: 12px; color: var(--c-muted); font-size: .875rem; pointer-events: none; }
+.field .hint { display: block; color: var(--c-muted); font-size: .8125rem; margin-top: 4px; }
+.radios { display: flex; gap: 20px; min-height: 44px; align-items: center; }
+.radios label { display: inline-flex; gap: 8px; align-items: center; font-weight: 400; font-size: 1rem; color: var(--c-text); margin: 0; letter-spacing: 0; }
+
+.results { margin-top: 20px; border-top: 1px solid var(--c-line); }
+.result { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--c-line); align-items: baseline; }
+.result:last-child { border-bottom: 0; padding-bottom: 0; }
+.result .name { color: var(--c-text); }
+.result .value { color: var(--c-ink); font-size: 1.375rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.result .value small { font-size: .875rem; font-weight: 400; color: var(--c-muted); margin-left: 4px; }
+.result .formula { grid-column: 1 / -1; font-family: var(--font-mono); font-size: .8125rem; color: var(--c-muted); }
+.result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0 24px; }
+
+.btn {
+  font: inherit; font-size: .9375rem; height: 40px; padding: 0 16px; border-radius: 6px; cursor: pointer;
+  background: transparent; color: var(--c-ink); border: 1px solid var(--c-line-strong);
+}
+.btn:hover { border-color: var(--c-ink); }
+
+/* ---------- Footer (dark band with the wave pattern of the old site) ---------- */
+.site-footer {
+  --c-accent: #a5b4fc; --c-brand: #a5b4fc; --c-ink: #f9fafb; --c-muted: #9ca3af;
+  position: relative; overflow: hidden; background: #111827; color: #d1d5db; font-size: .9375rem;
+}
+:root[data-theme="dark"] .site-footer { background: #0b101b; border-top: 1px solid #1f2937; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-footer { background: #0b101b; border-top: 1px solid #1f2937; } }
+.site-footer::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; background: #f9fafb; opacity: .22;
+  -webkit-mask: var(--wave) 0 0 / 56px 28px repeat, linear-gradient(to left, #000 0%, transparent 75%);
+  -webkit-mask-composite: source-in; mask: var(--wave) 0 0 / 56px 28px repeat, linear-gradient(to left, #000 0%, transparent 75%);
+  mask-composite: intersect;
+}
+@media (max-width: 767px) { .site-footer::before { opacity: .14; } }
+.site-footer .inner {
+  position: relative; max-width: 72rem; margin: 0 auto; padding: 32px 16px 36px;
+  display: grid; gap: 20px 48px; grid-template-columns: 1fr;
+}
+@media (min-width: 768px) { .site-footer .inner { grid-template-columns: auto 1fr; padding: 40px 16px 48px; } }
+.site-footer .brand { font-size: 1.25rem; }
+.site-footer .brand span { color: #9ca3af; }
+.site-footer p { margin: 8px 0 0; color: #9ca3af; font-size: .875rem; }
+.site-footer a { color: #e5e7eb; }
+.site-footer a:hover { color: #fff; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; align-content: start; }
+.site-footer nav a { text-decoration: none; padding: 6px 0; }
+.site-footer nav a:hover { text-decoration: underline; }
+
+/* Views */
+[data-view] { display: none; }
+[data-view].on { display: block; }
+.with-toc[data-view].on { display: block; }
+@media (min-width: 1024px) { .with-toc[data-view].on { display: grid; } }
+
+/* Palette view (mockup only) */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 12px; margin: 0 0 24px; }
+.sw { border: 1px solid var(--c-line); border-radius: 8px; overflow: hidden; background: var(--c-surface); font-size: .8125rem; }
+.sw i { display: block; height: 48px; border-bottom: 1px solid var(--c-line); }
+.sw div { padding: 8px 10px; }
+.sw code { color: var(--c-muted); }
+.typescale > * { margin: 0 0 12px; }
+</style>
+</head>
+<body>
+
+<div class="review" role="region" aria-label="Mockup controls">
+  <b>Mockup – not part of the design</b>
+  <div class="grp">View:
+    <button data-go="home">Home</button>
+    <button data-go="list">Checklist index</button>
+    <button data-go="checklist">Checklist</button>
+    <button data-go="tables">Tables &amp; elements</button>
+    <button data-go="calc">Calculator</button>
+    <button data-go="tokens">Colours &amp; type</button>
+  </div>
+  <div class="grp">Theme:
+    <button data-theme-set="system">System</button>
+    <button data-theme-set="light">Light</button>
+    <button data-theme-set="dark">Dark</button>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="#home" data-go-link="home"><b>med</b>ist<span>.org</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#list" data-go-link="list" data-nav="list">Checklists</a>
+      <a href="#calc" data-go-link="calc" data-nav="calc">Calculators</a>
+      <a href="#home">About</a>
+    </nav>
+    <div class="tools">
+      <form class="search" role="search" onsubmit="return false"><input type="search" placeholder="Search" aria-label="Search"></form>
+      <a class="search-link" href="#" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+      </a>
+      <div class="lang" aria-label="Language"><span aria-current="true" title="English">EN</span><span class="sep">·</span><a href="#" hreflang="de" title="Deutsch">DE</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<div data-view="home">
+  <div class="intro">
+    <h1>Welcome</h1>
+    <p>This is some sort of "notebook" with a growing collection of checklists and calculators.</p>
+    <p>For obvious reasons, you should not rely on these lists alone, as I cannot guarantee that they will always be correct. This page is very much a work in progress. If you are interested in the source code used to generate these files, you can find them via the GitHub link.</p>
+    <p>The name of the site comes from <strong>med</strong>ical checkl<strong>ist</strong>.</p>
+  </div>
+
+  <div class="home-grid">
+    <div class="hcol">
+    <section class="hsec">
+      <h2 class="section-title"><span class="type-checklist">Checklists</span> <a href="#list" data-go-link="list">All checklists</a></h2>
+      <ul class="index compact">
+        <li><a class="item" href="#"><span class="t">Acute Kidney Injury</span></a></li>
+        <li><a class="item" href="#"><span class="t">Adrenal Crisis</span></a></li>
+        <li><a class="item" href="#"><span class="t">Diabetic Ketoacidosis</span></a></li>
+        <li><a class="item" href="#"><span class="t">Fever checklist</span></a></li>
+        <li><a class="item" href="#"><span class="t">Hyperkalemia</span></a></li>
+        <li><a class="item" href="#"><span class="t">Hyponatremia</span></a></li>
+        <li><a class="item" href="#"><span class="t">NIV Checklist</span></a></li>
+        <li><a class="item" href="#"><span class="t">Nutrition</span></a></li>
+        <li><a class="item" href="#"><span class="t">Pneumonia</span></a></li>
+        <li><a class="item" href="#"><span class="t">Protective lung ventilation</span></a></li>
+        <li><a class="item" href="#checklist" data-go-link="checklist"><span class="t">Sepsis</span></a></li>
+        <li><a class="item" href="#"><span class="t">Target INR for mechanical valves</span></a></li>
+      </ul>
+    </section>
+    </div>
+    <div class="hcol">
+      <section class="hsec">
+        <h2 class="section-title"><span class="type-calculator">Calculators</span> <a href="#calc" data-go-link="calc">All calculators</a></h2>
+        <ul class="index compact">
+          <li><a class="item" href="#calc" data-go-link="calc"><span class="t">ABG Calculators</span></a></li>
+          <li><a class="item" href="#"><span class="t">Nutrition Calculators</span></a></li>
+          <li><a class="item" href="#"><span class="t">Parenteral nutrition in liver failure and hepatic encephalopathy</span></a></li>
+          <li><a class="item" href="#"><span class="t">Pneumonia</span></a></li>
+          <li><a class="item" href="#"><span class="t">Ventilation Calculators</span></a></li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h2 class="section-title">Recently updated</h2>
+        <ul class="index compact">
+          <li><a class="item" href="#"><span class="row"><span class="t">Target INR for mechanical valves</span><time>17 Aug 2023</time></span></a></li>
+          <li><a class="item" href="#"><span class="row"><span class="t">Hyponatremia</span><time>9 Aug 2023</time></span></a></li>
+          <li><a class="item" href="#"><span class="row"><span class="t">Parenteral nutrition in liver failure…</span><time>11 Nov 2022</time></span></a></li>
+          <li><a class="item" href="#"><span class="row"><span class="t">Nutrition</span><time>28 Dec 2021</time></span></a></li>
+          <li><a class="item" href="#"><span class="row"><span class="t">Protective lung ventilation</span><time>12 Oct 2021</time></span></a></li>
+        </ul>
+      </section>
+      <section class="hsec app">
+        <h2 class="section-title">PerfuRate App</h2>
+        <p>I have created a small application to aid with dose-calculation for infusion pumps. It is available in the Google Play Store.</p>
+        <div class="app-row">
+          <a href="https://play.google.com/store/apps/details?id=com.companyname.perfurate"><img src="../static/playbutton_english.png" alt="Get it on Google Play" width="135" height="40"></a>
+          <a href="#">Medication data for the app</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= CHECKLIST INDEX ================= -->
+<div data-view="list" class="measure">
+  <div class="page-head" style="border:0;padding-bottom:8px">
+    <p class="eyebrow"><span class="type-checklist">Section</span></p>
+    <h1>Checklists</h1>
+    <p class="lead">Browse the available checklists below. You can use Ctrl + F to search the list. There might be different checklists available, depending on the selected language.</p>
+  </div>
+  <ul class="index">
+    <li><a class="item" href="#"><span class="t">Acute Kidney Injury</span><span class="d">Diagnostic criteria, diagnostic approaches and a brief overview of the treatment of acute kidney injury (AKI)</span></a></li>
+    <li><a class="item" href="#"><span class="t">Adrenal Crisis</span><span class="d">Adrenal crisis describes an acute adrenal insufficiency.</span></a></li>
+    <li><a class="item" href="#"><span class="t">Diabetic Ketoacidosis</span><span class="d">Management of diabetic ketoacidosis.</span></a></li>
+    <li><a class="item" href="#"><span class="t">Fever checklist</span><span class="d">General diagnostic approach for fever in the clinical setting</span></a></li>
+    <li><a class="item" href="#"><span class="t">Hyperkalemia</span><span class="d">Hyperkalemia is a common clinical problem, caused by the inability to excrete potassium due to renal impairment or drugs. The therapy is ultimately to increase potassium excretion, either via medications or by dialysis</span></a></li>
+    <li><a class="item" href="#"><span class="t">Hyponatremia</span><span class="d">Diagnostic and therapeutic approach to hyponatremia</span></a></li>
+    <li><a class="item" href="#"><span class="t">NIV Checklist</span><span class="d">Contraindication, success criteria and an overview of settings for non-invasive ventilation</span></a></li>
+    <li><a class="item" href="#checklist" data-go-link="checklist"><span class="t">Sepsis</span><span class="d">General approach to sepsis with qSOFA score, early management and notes on circulatory management.</span></a></li>
+  </ul>
+</div>
+
+<!-- ================= CHECKLIST (Sepsis, real content) ================= -->
+<div data-view="checklist" class="with-toc">
+  <article class="measure">
+    <header class="page-head">
+      <p class="eyebrow"><span class="type-checklist">Checklist</span><a href="#">general</a><a href="#">infectiology</a></p>
+      <h1>Sepsis</h1>
+      <p class="lead">General approach to sepsis with qSOFA score, early management and notes on circulatory management.</p>
+      <p class="meta">Updated 9 September 2021</p>
+    </header>
+    <details class="toc-mobile">
+      <summary>Contents</summary>
+      <ol>
+        <li><a href="#qsofa">qSOFA</a></li>
+        <li><a href="#early-management">Early management</a></li>
+        <li><a href="#volume-management">Volume management</a></li>
+        <li><a href="#further-considerations">Further considerations</a></li>
+      </ol>
+    </details>
+    <div class="prose">
+      <h2 id="qsofa">qSOFA</h2>
+      <p>high score = high risk</p>
+      <ul>
+        <li>GCS &lt; 15</li>
+        <li>breathing frequency &gt;= 22/min</li>
+        <li>systolic bp ≤ 100 mmHg</li>
+      </ul>
+      <h2 id="early-management">Early management</h2>
+      <ul>
+        <li>i.v. volume and circulatory support, MAP &gt;= 65 mmHg</li>
+        <li>get samples</li>
+        <li>start empiric antibiotics
+          <ul>
+            <li>first dose is a normal dose, even in renal failure</li>
+            <li>aim for application within max. 30 minutes!</li>
+          </ul>
+        </li>
+        <li>central venous catheter, arterial catheter</li>
+        <li>treat the focus (change lines/catheter, surgery, etc…)</li>
+      </ul>
+      <h2 id="volume-management">Volume management</h2>
+      <ul>
+        <li>Isotonic crystalloids:
+          <ul>
+            <li>30 ml/kg in hypotension and lactate &gt;= 4 mmol/l
+              <ul>
+                <li>the administration of large amounts of fluid is suggested by various guidelines. There are however studies showing increased mortality. <a href="https://litfl.com/fluid-bolus-therapy/">This article on litfl</a> has an overview on some studies.</li>
+              </ul>
+            </li>
+            <li>careful administration in heart failure</li>
+          </ul>
+        </li>
+        <li>Circulatory support
+          <ul>
+            <li>Noradrenaline: first choice, the maximum rate of 1.5 mg/h is sometimes exceeded</li>
+            <li>Vasopressin: higher risk for ischemia, common dose 0.03 units/h</li>
+            <li>Dobutamine: inotropic, consider in heart failure, 150 - 600 µg/kg weight/h</li>
+            <li>Adrenaline: inotropic</li>
+          </ul>
+        </li>
+      </ul>
+      <h2 id="further-considerations">Further considerations</h2>
+      <ul>
+        <li>consider steroids if high circulatory support is needed
+          <ul><li>e.g. 200 mg hydrocortisone</li></ul>
+        </li>
+        <li>dialysis in acute renal failure</li>
+        <li>intubation with sedation in respiratory failure</li>
+        <li>transfusion with Hb &lt; 7 g/dl</li>
+        <li>nutrition
+          <ul>
+            <li>start when hemodynamic stability is reached</li>
+            <li>don’t lower blood glucose too aggressively, aim for 140 - 180 mg/dl</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </article>
+  <aside class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#qsofa" class="active">qSOFA</a></li>
+      <li><a href="#early-management">Early management</a></li>
+      <li><a href="#volume-management">Volume management</a></li>
+      <li><a href="#further-considerations">Further considerations</a></li>
+    </ol>
+    <p class="aside-meta">Auch auf <a href="#" hreflang="de">Deutsch</a></p>
+  </aside>
+</div>
+
+<!-- ================= TABLES & ELEMENTS (real content excerpts) ================= -->
+<div data-view="tables" class="measure">
+  <header class="page-head">
+    <p class="eyebrow"><span class="type-checklist">Checklist</span><a href="#">general</a></p>
+    <h1>Target INR for mechanical valves</h1>
+    <p class="lead">Overview of target INR for mechanical valves</p>
+    <p class="meta">Updated 17 August 2023</p>
+  </header>
+  <div class="prose">
+    <p style="margin-top:1.25rem">The <a href="#">2021 ESC/EACTS Guidelines for the management of valvular heart disease</a> provide target INR for various mechanical valves, emphasizing that a median INR should be targeted instead of an INR range.</p>
+    <p>Note that a <strong>mitral or tricuspid valve replacement</strong> qualifies for the higher INR target as a "risk factor".</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2" class="rowhead">Prosthesis thrombogenicity</th>
+            <th colspan="2" style="text-align:center">Patient-related risk factors:<small>Mitral or tricuspid valve replacement; previous thromboembolism; atrial fibrillation; mitral stenosis of any degree; LVEF &lt;35%.</small></th>
+          </tr>
+          <tr><th class="num">none</th><th class="num">≥1 risk factor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowhead"><b>Low</b><small>Carbomedics, Medtronic Hall, ATS, Medtronic Open-Pivot, St Jude Medical, Sorin Bicarbon</small></td><td class="num">2.5</td><td class="num">3.0</td></tr>
+          <tr><td class="rowhead"><b>Medium</b><small>Other bileaflet valves with insufficient data.</small></td><td class="num">3.0</td><td class="num">3.5</td></tr>
+          <tr><td class="rowhead"><b>High</b><small>Lillehei-Kaster, Omniscience, Starr-Edwards (ball-cage), Bjork-Shiley and other tilting-disc valves.</small></td><td class="num">3.5</td><td class="num">4.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Other elements</h2>
+    <h3>Severity table with lists (from Hyperkalemia)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:28%">Severity</th><th>Criteria</th></tr></thead>
+        <tbody>
+          <tr><td>mild</td><td><ul><li>K 5.5 – 5.9 mmol/l</li><li>no ECG changes</li><li>no renal disease</li></ul></td></tr>
+          <tr><td>moderate</td><td><ul><li>K 5.5 – 6.5 mmol/l</li><li>no ECG changes</li><li>renal impairment (oliguria, end-stage renal disease)</li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Callouts</h3>
+    <div class="callout warn"><span class="callout-title">Work in progress</span><p>This calculator is a work in progress. Please double check the results</p></div>
+    <div class="callout note"><span class="callout-title">Note</span><p>Example text for a neutral note.</p></div>
+
+    <h3>Download (pocket card)</h3>
+    <p>The gist of this page is available as pocket card. You can download it via the link below.</p>
+    <p class="download"><a href="#">Download pocket card</a><span class="filemeta">PDF</span></p>
+
+    <h3>Checkbox shortcode</h3>
+    <label class="check"><input type="checkbox"> <span>Example checkbox item</span></label>
+    <label class="check"><input type="checkbox" checked> <span>Checked item</span></label>
+  </div>
+</div>
+
+<!-- ================= CALCULATOR (ABG, real formulas, working) ================= -->
+<div data-view="calc" class="measure">
+  <header class="page-head">
+    <p class="eyebrow"><span class="type-calculator">Calculator</span><a href="#">general</a></p>
+    <h1>ABG Calculators</h1>
+    <p class="lead">The ABG (arterial blood gas) calculators can estimate the expected secondary reaction to a primary pH change. A calculator for the anionic gap and the delta gap is also provided.</p>
+    <p class="meta">Updated 6 September 2021</p>
+  </header>
+
+  <section class="calc" style="margin-top:24px">
+    <h2>Expected secondary responses</h2>
+    <p class="desc">Calculates the expected secondary responses in p<sub>a</sub>CO<sub>2</sub> and HCO<sub>3</sub><sup>-</sup> based on <a href="https://doi.org/10.1681/ASN.2009121211">this paper</a></p>
+    <div class="fields">
+      <div class="field">
+        <label for="paco2">p<sub>a</sub>CO<sub>2</sub></label>
+        <div class="input"><input id="paco2" type="number" inputmode="decimal" value="40"><span class="unit">mmHg</span></div>
+        <span class="hint">Reference: 36 – 44</span>
+      </div>
+      <div class="field">
+        <label for="hco3">HCO<sub>3</sub><sup>-</sup></label>
+        <div class="input"><input id="hco3" type="number" inputmode="decimal" value="24"><span class="unit">mmol/l</span></div>
+        <span class="hint">Reference: 22 – 26</span>
+      </div>
+    </div>
+    <div class="results">
+      <div class="result"><span class="name">Metabolic acidosis → expected p<sub>a</sub>CO<sub>2</sub></span><output class="value" id="r1"></output><span class="formula">40 − [(24 − HCO₃⁻) × 1.2]</span></div>
+      <div class="result"><span class="name">Metabolic alkalosis → expected p<sub>a</sub>CO<sub>2</sub></span><output class="value" id="r2"></output><span class="formula">40 + [(HCO₃⁻ − 24) × 0.7]</span></div>
+      <div class="result"><span class="name">Acute respiratory acidosis → expected HCO<sub>3</sub><sup>-</sup></span><output class="value" id="r3"></output><span class="formula">24 + [(paCO₂ − 40) × 0.1]</span></div>
+      <div class="result"><span class="name">Chronic respiratory acidosis → expected HCO<sub>3</sub><sup>-</sup></span><output class="value" id="r4"></output><span class="formula">24 + [(paCO₂ − 40) × 0.35]</span></div>
+      <div class="result"><span class="name">Acute respiratory alkalosis → expected HCO<sub>3</sub><sup>-</sup></span><output class="value" id="r5"></output><span class="formula">24 − [(40 − paCO₂) × 0.2]</span></div>
+      <div class="result"><span class="name">Chronic respiratory alkalosis → expected HCO<sub>3</sub><sup>-</sup></span><output class="value" id="r6"></output><span class="formula">24 − [(40 − paCO₂) × 0.4]</span></div>
+    </div>
+  </section>
+
+  <section class="calc">
+    <h2>Gaps</h2>
+    <p class="desc">Calculates the anionic gap and delta-ratio</p>
+    <div class="fields">
+      <div class="field">
+        <label for="hco32">HCO<sub>3</sub><sup>-</sup></label>
+        <div class="input"><input id="hco32" type="number" inputmode="decimal" value="24"><span class="unit">mmol/l</span></div>
+        <span class="hint">Reference: 22 – 26</span>
+      </div>
+      <div class="field">
+        <label for="cl">Cl<sup>-</sup></label>
+        <div class="input"><input id="cl" type="number" inputmode="decimal" value="104"><span class="unit">mmol/l</span></div>
+        <span class="hint">Reference: 98 – 106</span>
+      </div>
+      <div class="field">
+        <label for="na">Na<sup>+</sup></label>
+        <div class="input"><input id="na" type="number" inputmode="decimal" value="140"><span class="unit">mmol/l</span></div>
+        <span class="hint">Reference: 136 – 146</span>
+      </div>
+    </div>
+    <div class="results result-grid">
+      <div class="result"><span class="name">Anionic gap</span><output class="value" id="ag"></output><span class="formula">Na⁺ − (Cl⁻ + HCO₃⁻)</span></div>
+      <div class="result"><span class="name">Delta-Ratio</span><output class="value" id="dr"></output><span class="formula">(AG − 12) / (24 − HCO₃⁻)</span></div>
+    </div>
+  </section>
+
+  <section class="calc">
+    <h2>Input types (from Ventilation Calculators)</h2>
+    <p class="desc">Calculates the ideal weight, based on the Devine formula <i>50 kg (female 45.5 kg) + 0.91 kg * (height - 152 cm)</i>. The result is used to calculate Vt.</p>
+    <div class="fields">
+      <div class="field">
+        <label for="h">height</label>
+        <div class="input"><input id="h" type="number" inputmode="decimal" value="165"><span class="unit">cm</span></div>
+      </div>
+      <div class="field">
+        <span class="label">Sex</span>
+        <div class="radios"><label><input type="radio" name="sex" value="male" checked> male</label><label><input type="radio" name="sex" value="female"> female</label></div>
+      </div>
+    </div>
+    <div class="results result-grid">
+      <div class="result"><span class="name">weight</span><output class="value" id="w"></output></div>
+      <div class="result"><span class="name">initial Vt (8ml/kg)</span><output class="value" id="v8"></output></div>
+      <div class="result"><span class="name">goal Vt (6ml/kg)</span><output class="value" id="v6"></output></div>
+    </div>
+    <p style="margin:16px 0 0"><button class="btn" type="button" id="reset">Reset</button></p>
+  </section>
+</div>
+
+<!-- ================= TOKENS ================= -->
+<div data-view="tokens" class="measure">
+  <header class="page-head">
+    <h1>Colours and type</h1>
+    <p class="lead">Swatches change with the theme switch above.</p>
+  </header>
+  <div class="prose"><h2>Colours</h2></div>
+  <div class="swatches">
+    <div class="sw"><i style="background:var(--c-bg)"></i><div>Background<br><code>--c-bg</code></div></div>
+    <div class="sw"><i style="background:var(--c-surface)"></i><div>Surface<br><code>--c-surface</code></div></div>
+    <div class="sw"><i style="background:var(--c-ink)"></i><div>Ink<br><code>--c-ink</code></div></div>
+    <div class="sw"><i style="background:var(--c-text)"></i><div>Text<br><code>--c-text</code></div></div>
+    <div class="sw"><i style="background:var(--c-muted)"></i><div>Muted<br><code>--c-muted</code></div></div>
+    <div class="sw"><i style="background:var(--c-line)"></i><div>Line<br><code>--c-line</code></div></div>
+    <div class="sw"><i style="background:var(--c-accent)"></i><div>Accent (links)<br><code>--c-accent</code></div></div>
+    <div class="sw"><i style="background:var(--c-checklist)"></i><div>Checklist label<br><code>--c-checklist</code></div></div>
+    <div class="sw"><i style="background:var(--c-calculator)"></i><div>Calculator label<br><code>--c-calculator</code></div></div>
+    <div class="sw"><i style="background:var(--c-warn)"></i><div>Warning<br><code>--c-warn</code></div></div>
+    <div class="sw"><i style="background:var(--c-danger)"></i><div>Danger<br><code>--c-danger</code></div></div>
+  </div>
+  <div class="prose"><h2>Type</h2></div>
+  <div class="typescale">
+    <p class="meta">Wordmark: Space Grotesk 700 with a .035em outline and .04em letter-spacing for "med", 300 for "ist"</p>
+    <p><a class="brand" href="#" style="font-size:2.5rem"><b>med</b>ist<span>.org</span></a></p>
+    <h1>Page title – Space Grotesk 700, 36 px</h1>
+    <p class="lead">Lead / page description – Inter 400, 18 px, muted</p>
+    <div class="prose"><h2 style="border:0;padding:0;margin:0 0 12px">Section heading – Space Grotesk 600, 22 px</h2><h3 style="margin:0 0 12px">Sub-section heading – Space Grotesk 600, 18 px</h3><p>Body text – Inter 400, 17 px, 1.6 line height. <strong>Bold lead words</strong>, <a href="#">links</a> and <i>italic formula text</i>. Glyph check: ≥ ≤ − – µ × ± p<sub>a</sub>CO₂ HCO₃⁻ äöüß ÄÖÜ.</p></div>
+    <p class="eyebrow"><span>Label / eyebrow – Inter 600, 13 px</span></p>
+    <p class="meta">Meta and small text – Inter 400, 14 px</p>
+    <div class="result" style="max-width:22rem"><span class="name">Result</span><output class="value">12.40<small>mmol/l</small></output><span class="formula">Formula – system monospace, 13 px</span></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <a class="brand" href="#home" data-go-link="home"><b>med</b>ist<span>.org</span></a>
+      <p>made by <a href="#">me</a> · Page last modified on 9 September 2021</p>
+    </div>
+    <nav aria-label="More">
+      <a href="#">About</a>
+      <a href="#">Links and literature</a>
+      <a href="#">PerfuRate App</a>
+      <a href="#">Tags</a>
+      <a href="#">Source on GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// ---- view switching (mockup only)
+const views = [...document.querySelectorAll('[data-view]')];
+function go(v) {
+  views.forEach(el => el.classList.toggle('on', el.dataset.view === v));
+  document.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === v));
+  document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { history.replaceState(null, '', '#' + b.dataset.go); go(b.dataset.go); });
+document.querySelectorAll('[data-go-link]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.goLink); go(a.dataset.goLink); }));
+const start = (location.hash || '#home').slice(1);
+go(views.some(v => v.dataset.view === start) ? start : 'home');
+
+// ---- theme (mockup only; the real site follows the system setting)
+function theme(t) {
+  if (t === 'system') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.dataset.theme = t;
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeSet === t));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b => b.onclick = () => theme(b.dataset.themeSet));
+theme(new URLSearchParams(location.search).get('theme') || 'system');
+
+// ---- calculators (same formulas as content/calculators/*.html)
+const $ = id => document.getElementById(id);
+const num = id => parseFloat($(id).value);
+const out = (id, v, unit) => { $(id).innerHTML = isFinite(v) ? v.toFixed(2) + (unit ? '<small>' + unit + '</small>' : '') : '–'; };
+function abg() {
+  const p = num('paco2'), h = num('hco3');
+  out('r1', 40 - ((24 - h) * 1.2), 'mmHg');
+  out('r2', 40 + ((h - 24) * 0.7), 'mmHg');
+  out('r3', 24 + ((p - 40) * 0.1), 'mmol/l');
+  out('r4', 24 + ((p - 40) * 0.35), 'mmol/l');
+  out('r5', 24 - ((40 - p) * 0.2), 'mmol/l');
+  out('r6', 24 - ((40 - p) * 0.4), 'mmol/l');
+}
+function gaps() {
+  const h = num('hco32'), cl = num('cl'), na = num('na');
+  const ag = na - (cl + h);
+  out('ag', ag, 'mmol/l');
+  out('dr', (ag - 12) / (24 - h), '');
+}
+function vt() {
+  const h = num('h'), female = document.querySelector('input[name=sex]:checked').value === 'female';
+  const w = (female ? 45.5 : 50) + 0.91 * (h - 152);
+  out('w', w, 'kg'); out('v8', w * 8, 'ml'); out('v6', w * 6, 'ml');
+}
+// shared HCO3 value between the two ABG panels, as in the current Vue app
+$('hco3').addEventListener('input', () => { $('hco32').value = $('hco3').value; gaps(); });
+$('hco32').addEventListener('input', () => { $('hco3').value = $('hco32').value; abg(); });
+['paco2', 'hco3'].forEach(i => $(i).addEventListener('input', abg));
+['hco32', 'cl', 'na'].forEach(i => $(i).addEventListener('input', gaps));
+['h'].forEach(i => $(i).addEventListener('input', vt));
+document.querySelectorAll('input[name=sex]').forEach(r => r.addEventListener('change', vt));
+$('reset').onclick = () => { $('h').value = 165; document.querySelector('input[value=male]').checked = true; vt(); };
+abg(); gaps(); vt();
+</script>
+</body>
+</html>

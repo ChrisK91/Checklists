@@ -1,0 +1,33 @@
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title | i18n | default .Title }} – {{ site.Title }}{{ end }}</title>
+{{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+{{ with .Keywords }}<meta name="keywords" content="{{ delimit . "," }}">{{ end }}
+{{ with .Params.author }}<meta name="author" content="{{ . }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end -}}
+{{ hugo.Generator }}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a2230">
+{{- /* Fonts are served from this site (no third-party requests). */}}
+<link rel="preload" href="{{ "fonts/inter-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/space-grotesk-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ partial "css.html" . }}
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+{{- /* Alpine.js only on calculator pages */}}
+{{ if eq .Layout "noprose" }}
+<script>
+/* Calculator helpers, shared by the calculator pages (content/calculators/*.html).
+   medist.ok(a, b, …): true if every value is a finite number (empty fields are not).
+   medist.show(ok, value): the value, or a dash while an input is missing. */
+window.medist = {
+  ok: function () { return [].every.call(arguments, function (v) { return typeof v === 'number' && isFinite(v); }); },
+  show: function (ok, value) { return ok ? value : '–'; }
+};
+</script>
+{{ with resources.Get "js/alpine.min.js" | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}{{ end }}
+<script defer src="https://analytics.chrisk91.me/script.js" data-website-id="fb456b1e-57d7-4303-b87d-909de2093dcc" data-do-not-track="true"></script>
+</head>

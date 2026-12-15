@@ -4,8 +4,6 @@ date: 2021-10-12
 description: Adrenal crisis describes an acute adrenal insufficiency.
 tags: [checklist, general, endocrinology]
 toc: True
-comments: True
-postid: fd584da3e98d42278151465a3ec948a4
 ---
 
 Adrenal crisis describes an acute adrenal insufficiency, often presenting as hypotension refractory to fluids and vasopressors.

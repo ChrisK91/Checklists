@@ -1,0 +1,42 @@
+{{ define "main" }}
+<div class="intro">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</div>
+<div class="home-grid">
+  <div class="hcol">
+    {{ with site.GetPage "/checklists" }}
+    <section class="hsec" aria-labelledby="h-checklists">
+      <h2 class="section-title" id="h-checklists"><span class="type-checklist">{{ .Title }}</span></h2>
+      <ul class="index compact">{{ range (where .RegularPages "Params.hidden" "ne" true).ByTitle }}<li><a class="item" href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span></a></li>{{ end }}</ul>
+    </section>
+    {{ end }}
+  </div>
+  <div class="hcol">
+    {{ with site.GetPage "/calculators" }}
+    <section class="hsec" aria-labelledby="h-calculators">
+      <h2 class="section-title" id="h-calculators"><span class="type-calculator">{{ .Title }}</span></h2>
+      <ul class="index compact">{{ range (where .RegularPages "Params.hidden" "ne" true).ByTitle }}<li><a class="item" href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span></a></li>{{ end }}</ul>
+    </section>
+    {{ end }}
+    <section class="hsec" aria-labelledby="h-recent">
+      <h2 class="section-title" id="h-recent">{{ i18n "lastupdatedposts" }}</h2>
+      <ul class="index compact">
+      {{ range first 5 (where (where site.RegularPages "Section" "in" site.Params.mainSections).ByLastmod.Reverse "Params.hidden" "ne" true) }}
+        <li><a class="item" href="{{ .RelPermalink }}"><span class="row"><span class="t">{{ .Title }}</span><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_medium" }}</time></span></a></li>
+      {{ end }}
+      </ul>
+    </section>
+    {{ with site.GetPage "/perfurate" }}
+    <section class="hsec app" aria-labelledby="h-app">
+      <h2 class="section-title" id="h-app">{{ i18n "perfurate" }}</h2>
+      <p>{{ .Description }}</p>
+      <div class="app-row">
+        <a href="https://play.google.com/store/apps/details?id=com.companyname.perfurate"><img src="{{ (cond (eq .Language.Lang "de") "playbutton_german.png" "playbutton_english.png") | relURL }}" alt="{{ i18n "getOnGooglePlay" }}" width="135" height="40"></a>
+        <a href="{{ .RelPermalink }}">{{ i18n "medicationData" }}</a>
+      </div>
+    </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

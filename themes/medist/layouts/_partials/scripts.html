@@ -1,0 +1,4 @@
+{{- /* One small script for search, tables and the table of contents. */ -}}
+{{ with resources.Get "js/site.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}

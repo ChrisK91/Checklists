@@ -4,8 +4,6 @@ date: 2021-08-03
 description: Kontraindikationen, Erfolgskriterien und Einstellungsmöglichkeiten für die nichtinvasive Beatmung.
 tags: [checklist, general, ventilation]
 toc: True
-comments: true
-postid: b149e613b94940e8aba474da013563a8
 ---
 <!-- LTeX: language=de-DE -->
 
@@ -21,7 +19,7 @@ postid: b149e613b94940e8aba474da013563a8
 
 - hyperkapnisches Koma
 - Agitation
-- unpassendes Interface/schlechte Toleranz/anatomische EInschränkungen
+- unpassendes Interface/schlechte Toleranz/anatomische Einschränkungen
 - schwere Hypoxämie
 - schwere Azidose (pH < 7,1)
 
@@ -46,5 +44,5 @@ postid: b149e613b94940e8aba474da013563a8
   - Daumenregel: 400 - 500 ml
   - Dyspnoe kann initial hohe Tidalvolumina verursachen
 - Backup-Frequenz 10 - 15
-- fIO: Ziel-SpO2 >= 90 %, gewöhnlich bei fIO 30-35 %
-- I:E 1:2 bis 1:25
+- FiO2: Ziel-SpO2 >= 90 %, gewöhnlich bei FiO2 30-35 %
+- I:E 1:2 bis 1:2,5

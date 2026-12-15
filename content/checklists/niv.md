@@ -4,8 +4,6 @@ date: 2021-08-03
 description: Contraindication, success criteria and an overview of settings for non-invasive ventilation
 tags: [checklist, general, ventilation]
 toc: True
-comments: true
-postid: 0754d15557ee45beb827299e480a50af
 ---
 
 ## Contraindications
@@ -46,5 +44,5 @@ postid: 0754d15557ee45beb827299e480a50af
   - Rule of thumb: 400 - 500 ml
   - Dyspnea might cause initial high volumes
 - backup frequency 10 - 15
-- fIO: aim for SpO2 >= 90 %, usually fIO 30-35 %
-- I:E 1:2 to 1:25
+- FiO2: aim for SpO2 >= 90 %, usually FiO2 30-35 %
+- I:E 1:2 to 1:2.5

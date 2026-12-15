@@ -1,0 +1,4 @@
+name = "medist"
+license = "MIT"
+description = "Theme for medist.org: medical checklists and calculators. Tailwind CSS 4, self-hosted fonts, light and dark mode."
+min_version = "0.160.0"

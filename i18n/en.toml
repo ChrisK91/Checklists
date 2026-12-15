@@ -29,49 +29,60 @@ other = 'All checklists tagged with "{{ . }}":'
 [backToAllTags]
 other = 'Back to all tags'
 [lastupdatedposts]
-other = 'Recently changed posts'
+other = 'Recently updated'
 [toc]
-other = 'Content'
+other = 'Contents'
 [language]
-other = 'language:'
+other = 'Language'
 [searchplaceholder]
 other = 'search something...'
 [searchresults]
 other = 'search results'
 [noresult]
-other = '''Search didn't find anything... You can try to search in a different language.'''
+other = '''No results. Try another word, or search in the other language.'''
 [oneresult]
 other = 'one result'
 [tworesults]
 other = 'two results'
 [xresults]
 other = '%number% results'
-[readmore]
-other = 'Read more'
 [404]
-other = 'The requested document was not found. You can try using the search below to find it.'
-[gsearch]
-other = '''Use * as wildcard. If you can't find what you're looking for, there is a search powered by google embedded at the bottom of the page.'''
-[comments]
-other = 'Comments'
-[nocomments]
-other = 'No comments yet...'
-[thankyoucomment]
-other = 'Thank you for your comment! It will be visible after a manual review. This can take a few days.'
-[thankyoucommenttitle]
-other = 'Thank you!'
-[commenthint]
-other = '''*: required fields. You can use Markdown formatting in the message.
-Comments will be reviewed manually before being visible on this page.'''
-[name]
-other = 'Name'
-[email]
-other = 'E-Mail'
-[message]
-other = 'Message'
-[submit]
-other = 'Submit'
+other = 'The requested page was not found. Try the search, or pick a page from the lists below.'
 [browse]
 other = 'Browse'
 [perfurate]
 other = 'PerfuRate App'
+[tableScroll]
+other = 'Scroll sideways'
+[tableFit]
+other = 'Fit to screen'
+[related]
+other = 'Related'
+[madeBy]
+other = 'made by <a href="https://chrisk91.me">me</a>'
+[lastModified]
+other = 'page last modified on'
+[updated]
+other = 'Updated'
+[search]
+other = 'Search'
+[searchError]
+other = 'The search could not be loaded.'
+[backToPage]
+other = 'Back to the page'
+[skipToContent]
+other = 'Skip to content'
+[mainNav]
+other = 'Main'
+[moreNav]
+other = 'More'
+[noTranslation]
+other = 'No translation of this page; goes to the start page'
+[sourceOnGitHub]
+other = 'Source on GitHub'
+[notFoundTitle]
+other = 'Page not found'
+[medicationData]
+other = 'Medication data for the app'
+[getOnGooglePlay]
+other = 'Get it on Google Play'

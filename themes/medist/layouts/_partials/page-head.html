@@ -1,0 +1,12 @@
+<header class="page-head">
+  <p class="print-source">medist.org · {{ .Permalink }}</p>
+  {{ if or (eq .Section "checklists") (eq .Section "calculators") }}
+  <p class="eyebrow">
+    {{ if eq .Section "checklists" }}<span class="type-checklist">{{ i18n "checklist" | humanize }}</span>{{ else }}<span class="type-calculator">{{ i18n "calculators" | humanize }}</span>{{ end }}
+    {{ range .Params.tags }}{{ if not (in (slice "checklist" "calculators") .) }}<a href="{{ printf "tags/%s" (urlize .) | relLangURL }}">{{ . | i18n | default . }}</a>{{ end }}{{ end }}
+  </p>
+  {{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  {{ if and .IsPage (not .Lastmod.IsZero) (not .Params.hidden) }}<p class="meta">{{ i18n "updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time></p>{{ end }}
+</header>

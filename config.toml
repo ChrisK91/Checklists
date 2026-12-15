@@ -1,26 +1,25 @@
 baseURL = "https://medist.org/"
-languageCode = "en"
+locale = "en"
 defaultContentLanguage = "en"
 title = "medist.org | medical checklists"
-theme = "tailwind-theme"
+theme = "medist"
 author = "Christian J."
 enableGitInfo = true
 mainSections = ['checklists', 'calculators']
-googleAnalytics = 'G-R39L27N49K'
 
 [languages]
   [languages.en]
-    languageCode = "en"
+    locale = "en"
     title = "medist.org"
-    languageName = "English"
+    label = "English"
     weight = 1
     [languages.en.params]
     searchUrl = "search.json"
 
   [languages.de]
-    languageCode = "de"
+    locale = "de"
     title = "medist.org"
-    languageName = "German"
+    label = "Deutsch"
     weight = 2
     [languages.de.params]
     searchUrl = "de/search.json"
@@ -34,11 +33,23 @@ googleAnalytics = 'G-R39L27N49K'
 home = ['HTML', 'SearchIndex']
 page = ['HTML']
 
-[build]
-writeStats = true
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  # Alpine.js from npm, used by the calculator pages only
+  [[module.mounts]]
+    source = 'node_modules/alpinejs/dist/cdn.min.js'
+    target = 'assets/js/alpine.min.js'
 
 [frontmatter]
 date = ['date', 'publishDate', 'lastmod']
 expiryDate = ['expiryDate']
-lastmod = [':git', 'lastmod', 'date', 'publishDate']
+lastmod = ['lastmod', ':git', 'date', 'publishDate']
 publishDate = ['publishDate', 'date']
+# The calculators are HTML content files (content/calculators/*.html).
+# Hugo blocks HTML content files by default since v0.15x; allow them.
+[security]
+  allowContent = ['! ^text/org$']
+  [security.exec]
+    allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']

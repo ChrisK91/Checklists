@@ -1,0 +1,28 @@
+{{ $here := . }}
+<header class="site-header">
+  <div class="inner">
+    {{ partial "wordmark.html" . }}
+    <nav class="nav" aria-label="{{ i18n "mainNav" }}">
+      {{ range slice "checklists" "calculators" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}"{{ if eq $here.Section .Section }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}{{ end }}
+      {{ with site.GetPage "/about" }}<a href="{{ .RelPermalink }}"{{ if eq $here.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}
+    </nav>
+    <form class="search" id="search" role="search" action="#"
+      data-index="{{ site.Params.searchUrl | relURL }}" data-lang="{{ site.Language.Lang }}" data-lunr="{{ "lunr/" | relURL }}"
+      data-noresult="{{ i18n "noresult" }}" data-oneresult="{{ i18n "oneresult" }}" data-tworesults="{{ i18n "tworesults" }}" data-xresults="{{ i18n "xresults" }}"
+      data-checklists="{{ i18n "checklist" | humanize }}" data-calculators="{{ i18n "calculators" | humanize }}" data-error="{{ i18n "searchError" }}">
+      <input type="search" id="search-input" name="q" placeholder="{{ i18n "searchplaceholder" }}" aria-label="{{ i18n "search" }}" autocomplete="off" enterkeyhint="search">
+    </form>
+    <div class="tools">
+      <button type="button" class="search-link" aria-controls="search" aria-expanded="false" aria-label="{{ i18n "search" }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg></button>
+      <div class="lang" role="group" aria-label="{{ i18n "language" }}">
+        {{ range $i, $s := hugo.Sites }}{{ $l := $s.Language }}{{ if $i }}<span class="sep" aria-hidden="true">·</span>{{ end }}
+          {{ if eq $l.Lang $.Language.Lang }}<span aria-current="true">{{ upper $l.Lang }}</span>
+          {{ else }}{{ $t := "" }}{{ range $.Translations }}{{ if eq .Language.Lang $l.Lang }}{{ $t = .RelPermalink }}{{ end }}{{ end }}
+            {{ if $t }}<a href="{{ $t }}" hreflang="{{ $l.Lang }}" lang="{{ $l.Lang }}" title="{{ $l.Label }}">{{ upper $l.Lang }}</a>
+            {{ else }}{{ with $s }}<a href="{{ .Home.RelPermalink }}" hreflang="{{ $l.Lang }}" lang="{{ $l.Lang }}" title="{{ i18n "noTranslation" }}">{{ upper $l.Lang }}</a>{{ end }}{{ end }}
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</header>

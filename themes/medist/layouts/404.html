@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="measure not-found">
+  <header class="page-head">
+    <h1>{{ i18n "notFoundTitle" }}</h1>
+    <p class="lead">{{ i18n "404" }}</p>
+  </header>
+  <form class="search-inline" role="search" action="#" data-search-proxy>
+    <label for="nf-search" class="label">{{ i18n "search" }}</label>
+    <div class="row"><input type="search" id="nf-search" placeholder="{{ i18n "searchplaceholder" }}" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">{{ i18n "search" }}</button></div>
+  </form>
+  <div class="home-grid">
+    {{ range slice "/checklists" "/calculators" }}{{ with site.GetPage . }}
+    <div class="hcol"><section class="hsec">
+      <h2 class="section-title"><span class="{{ cond (eq .Section "checklists") "type-checklist" "type-calculator" }}">{{ .Title }}</span></h2>
+      <ul class="index compact">{{ range (where .RegularPages "Params.hidden" "ne" true).ByTitle }}<li><a class="item" href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span></a></li>{{ end }}</ul>
+    </section></div>
+    {{ end }}{{ end }}
+  </div>
+</div>
+{{ end }}

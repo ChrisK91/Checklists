@@ -4,8 +4,6 @@ date: 2021-08-14
 description: General approach to sepsis with qSOFA score, early management and notes on circulatory management.
 tags: [checklist, general, infectiology]
 toc: True
-comments: true
-postid: 3c30f9f0f93a41b994c6efdb85585de2
 ---
 
 ## qSOFA
@@ -21,7 +19,7 @@ high score = high risk
 - i.v. volume and circulatory support, MAP >= 65 mmHg
 - get samples
 - start empiric antibiotics
-  - first doses is a normal dose, even in renal failure
+  - first dose is a normal dose, even in renal failure
   - aim for application within max. 30 minutes!
 - central venous catheter, arterial catheter
 - treat the focus (change lines/catheter, surgery, etc...)
@@ -29,7 +27,7 @@ high score = high risk
 ## Volume management
 
 - Isotonic crystalloids:
-  - 30 ml/kg KG in hypotension and lactate >= 4 mmol/l
+  - 30 ml/kg in hypotension and lactate >= 4 mmol/l
     - the administration of large amounts of fluid is suggested by various guidelines. There are however studies showing increased mortality. [This article on litfl](https://litfl.com/fluid-bolus-therapy/) has an overview on some studies.
   - careful administration in heart failure
 - Circulatory support
@@ -47,4 +45,4 @@ high score = high risk
 - transfusion with Hb < 7 g/dl
 - nutrition
   - start when hemodynamic stability is reached
-  - don't lower blood glucose too aggressively, aim for 140 - 180 mg/dl,
+  - don't lower blood glucose too aggressively, aim for 140 - 180 mg/dl
