@@ -6,12 +6,18 @@ I have **not** changed these.
 
 | # | File | Issue | Suggested fix |
 |---|---|---|---|
-| N5 | `content/calculators/nutrition.html`, `nutrition.de.html` | After N3, the ventilation calculator uses 0.91 kg/cm, while the Devine ideal-weight calculator on the nutrition page still uses **0.9**. Both are labelled "Devine formula". | Use 0.91 there too, or leave as is (the nutrition page is not about ventilation). |
-| N6 | `content/perfurate.md`, `perfurate.de.md` | Not an error: the home page PerfuRate section needs a short text. I would add a `description` front-matter field with the first sentence the page already has (EN: "I have created a small application to aid with dose-calculation for infusion pumps. It is available in the Google Play Store."; DE: "Ich habe eine kleine Android-App entwickelt, die bei der Berechnung von Perfusor-Laufraten hilft."). The DE page's sentence also lacks a final full stop ("…über den Play-Store verfügbar"). | Add the field; add the full stop. |
-| N7 | `content/checklists/niv.md`, `niv.de.md` | "I:E 1:2 to **1:25**" (DE "bis 1:25"); presumably 1:2.5 (DE 1:2,5). | Change to 1:2.5 / 1:2,5. |
-| N8 | `content/checklists/niv.md`, `niv.de.md` | "**fIO**" (2× per file); the usual notation is FiO₂. | Write FiO2 (or FiO<sub>2</sub>). |
-| N9 | `content/checklists/niv.de.md` | "anatomische **EIn**schränkungen". | "Einschränkungen". |
 | N10 | `content/checklists/hyperkalemia.md` | Not an error: the front-matter description is identical to the first paragraph, so the page shows the same text twice (as the lead under the title and as the first paragraph). Other pages have a short description. | Shorten the description, e.g. "Assessment and treatment of hyperkalemia." |
+| N11 | `content/checklists/inr mechanical valves.en.md`, `.de.md`, `hyperkalemia.md` | Not an error: the raw HTML tables carry layout classes from the old theme (`max-w-[100px]`, `w-1/5`, `text-gray-500`, `hover:bg-gray-200`, …). `max-w-[100px]` is what squeezed the first INR column on phones. The new theme ignores width limits inside tables, so nothing needs to change; the classes could be removed later for tidiness. | No action needed. |
+
+## Done (approved in the fourth review)
+
+| # | File | Change |
+|---|---|---|
+| N5 | `nutrition.html`, `nutrition.de.html` | Devine factor 0.9 → 0.91 in the description, comments and calculation. |
+| N6 | `perfurate.md`, `perfurate.de.md` | `description` field added (first sentence of the page); full stop added to the German sentence. |
+| N7 | `niv.md`, `niv.de.md` | I:E 1:2 to 1:2.5 (DE 1:2 bis 1:2,5). |
+| N8 | `niv.md`, `niv.de.md` | fIO → FiO2. |
+| N9 | `niv.de.md` | "Einschränkungen". |
 
 ## Done (approved in the third review)
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.LanguageCode }}">
+<html lang="{{ .Site.Language.LanguageCode }}" data-table-scroll="{{ i18n "tableScroll" }}" data-table-fit="{{ i18n "tableFit" }}">
 {{ partial "head.html" . }}
 <body>
 {{ partial "header.html" . }}
@@ -7,5 +7,6 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
+{{ if in (string .Content) "<table" }}<script src="{{ "js/tables.js" | relURL }}" defer></script>{{ end }}
 </body>
 </html>

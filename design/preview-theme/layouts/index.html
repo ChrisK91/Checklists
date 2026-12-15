@@ -30,7 +30,7 @@
     {{ with .Site.GetPage "/perfurate" }}
     <section class="hsec app">
       <h2 class="section-title">PerfuRate App</h2>
-      <p>{{ index (split (trim .Plain "\n ") "\n") 0 }}</p>
+      <p>{{ .Description }}</p>
       <div class="app-row">
         <a href="https://play.google.com/store/apps/details?id=com.companyname.perfurate"><img src="{{ if eq .Language.Lang "de" }}{{ "playbutton_german.png" | relURL }}{{ else }}{{ "playbutton_english.png" | relURL }}{{ end }}" alt="Google Play" width="135" height="40"></a>
         <a href="{{ .RelPermalink }}">{{ if eq .Language.Lang "de" }}Medikamentendaten für die App{{ else }}Medication data for the app{{ end }}</a>

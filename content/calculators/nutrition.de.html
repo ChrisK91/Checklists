@@ -28,7 +28,7 @@ layout: noprose
         </div>
     </form>
     <form class="p-2 mt-2 border shadow">
-        <p class="m-2 text-gray-600">Berechnet das Idealgewicht nach der Devine-Formel <i>50 kg (weiblich 45.5 kg) + 0.9 kg * (height - 152 cm)</i>.</p>
+        <p class="m-2 text-gray-600">Berechnet das Idealgewicht nach der Devine-Formel <i>50 kg (weiblich 45.5 kg) + 0.91 kg * (height - 152 cm)</i>.</p>
         <div class="md:grid md:grid-cols-2 xl:grid-cols-4">
             <div class="m-2">
                 <label for="height2">Größe (cm)</label>
@@ -122,16 +122,16 @@ new Vue({
                 return val;
             },
             weightDevineKg: function(){
-                // male: 50 kg + 0.9 kg * (height - 152 cm)
-                // female: 45.5 kilograms + 0.9 kilograms × (height − 152)
+                // male: 50 kg + 0.91 kg * (height - 152 cm)
+                // female: 45.5 kilograms + 0.91 kilograms × (height − 152)
                 val = 0;
 
                 switch (this.sex) {
                     case "male":                       
-                            val = (50 + 0.9 * (this.height - 152)).toFixed(2);
+                            val = (50 + 0.91 * (this.height - 152)).toFixed(2);
                         break;
                     case "female":                       
-                            val = (45.5 + 0.9 * (this.height - 152)).toFixed(2);
+                            val = (45.5 + 0.91 * (this.height - 152)).toFixed(2);
                         break;
                     default:
                         break;

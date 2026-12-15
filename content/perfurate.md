@@ -1,6 +1,7 @@
 ---
 title: Perfurate Medication calculator
 date: 2025-03-16
+description: "I have created a small application to aid with dose-calculation for infusion pumps. It is available in the Google Play Store."
 hidden: true
 toc: false
 comments: false

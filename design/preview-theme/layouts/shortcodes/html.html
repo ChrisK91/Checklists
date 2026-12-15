@@ -1,1 +1,2 @@
-{{ .Inner }}
+{{- /* Raw HTML from the content files. Tables get the same wrapper as Markdown tables. */ -}}
+{{ .Inner | replaceRE `<table` `<div class="table-wrap"><div class="table-scroll"><table` | replaceRE `</table>` `</table></div></div>` | safeHTML }}

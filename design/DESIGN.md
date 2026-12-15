@@ -86,7 +86,7 @@ Sentence case everywhere. No upper-case text transforms.
 - Desktop (≥ 1024 px): content column plus a 14rem sticky table of contents on the right.
 - Mobile: single column, 16 px side padding, the table of contents collapses into a "Contents" disclosure under the title.
 - Header: 56 px, surface colour, 1 px bottom line. Sticky on desktop; on mobile it scrolls away to keep the screen for content.
-- Tables scroll horizontally inside their own container on narrow screens and never widen the page.
+- Tables never widen the page. On phones they fit the screen; wide tables offer a switch to a sideways-scrolling layout (see Components).
 - Touch targets are at least 40 px high (nav links, inputs, radio rows, checkboxes).
 
 ## 6. Components
@@ -97,7 +97,7 @@ Sentence case everywhere. No upper-case text transforms.
 | Page head | Eyebrow (section label in section colour plus tags), H1, lead, meta line (`Updated 9 Sep 2021`). |
 | Lists | Bullets in `--c-muted`. Nested levels get a 1 px guide line at the left. Item spacing 0.25rem. |
 | Links | Accent colour, underline offset 2px; external links get no icon (it would be noise in dense lists). |
-| Tables | Full width, header row on surface colour, 1 px row lines, numeric cells right-aligned with tabular figures. Wrapped in a horizontal scroll container. |
+| Tables | Full width, header row on the page background colour, 1 px row lines, numeric cells centred with tabular figures (only there: Inter's tabular figures also widen hyphens). Every table, Markdown or raw HTML, is wrapped in `.table-wrap`. **Phones:** the table fits the screen and text wraps (default, 14 px text, tighter padding). For tables with three or more columns that would need more room, a small outline button above the table switches to *Scroll sideways*: cells get room (5.5–16rem), the table scrolls inside its frame and the first column stays fixed at the left, with a hairline. The button then reads *Fit to screen*. The choice is remembered for all tables (localStorage). Without JavaScript the fitted table still scrolls if it overflows. Desktop: no button. |
 | Callout | Left 3 px bar plus tinted background, for `note`, `warning` and `danger`. Plain text, no icons. |
 | Calculator panel | Surface background, 1 px border, 8 px radius. Title, one-line description with source link, input grid, then a result block separated by a hairline. |
 | Input | Label above, unit shown inside the field at the right, 1 px `--c-line-strong` border, 6 px radius, accent focus ring (2 px). Number inputs use `inputmode="decimal"`. |

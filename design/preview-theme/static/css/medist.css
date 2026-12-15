@@ -159,18 +159,49 @@ details.toc-mobile ol { margin: 0 0 12px; }
 .prose ul ul li::marker { content: "– "; }
 .prose code { font-family: var(--font-mono); font-size: .875em; }
 
-/* Tables */
-.table-wrap { overflow-x: auto; margin: 0 0 1.25rem; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-surface); }
+/* Tables
+   Phones: the table fits the screen and text wraps (default). Where that is cramped,
+   tables.js adds a button that switches to a wider layout scrolling sideways,
+   with the first column kept in view. */
+.table-wrap { margin: 0 0 1.25rem; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-surface); }
 table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.4; }
 th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--c-line); }
+.table-wrap th, .table-wrap td { max-width: none; } /* ignore old width classes in the content */
 thead th { background: var(--c-bg); color: var(--c-ink); font-weight: 600; vertical-align: bottom; }
 tbody tr:last-child td { border-bottom: 0; }
-td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
-td small, th small { display: block; color: var(--c-muted); font-size: .8125rem; font-weight: 400; margin-top: 2px; }
+td.num, th.num { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td small, th small { display: block; color: var(--c-muted); font-size: .8125rem; font-weight: 400; margin-top: 2px; letter-spacing: 0; }
 .prose td ul { margin: 0; padding-left: 1rem; }
 .prose td li { margin: 0 0 .15rem; }
 th.rowhead, td.rowhead { border-right: 1px solid var(--c-line); }
 tbody tr:hover td { background: var(--c-accent-soft); }
+@media (max-width: 767px) {
+  table { font-size: .875rem; }
+  th, td { padding: 8px 10px; }
+  td small, th small { font-size: .78125rem; }
+}
+.table-tools { display: none; justify-content: flex-end; margin-bottom: 6px; }
+.can-scroll .table-tools { display: flex; }
+.table-toggle {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px;
+  font: inherit; font-size: .8125rem; font-weight: 500; color: var(--c-accent);
+  background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 6px; cursor: pointer;
+}
+.table-toggle:hover { border-color: var(--c-line-strong); }
+.table-toggle[aria-pressed="true"] { background: var(--c-accent-soft); border-color: transparent; }
+/* Wide layout: cells get room to breathe, the first column stays in view */
+.is-scroll table { width: max-content; min-width: 100%; }
+.is-scroll th, .is-scroll td { min-width: 5.5rem; max-width: 16rem; }
+.is-scroll:not(.no-sticky) tbody tr > :first-child,
+.is-scroll:not(.no-sticky) thead tr:first-child > :first-child {
+  position: sticky; left: 0; z-index: 1; min-width: 7rem; max-width: 9.5rem;
+  box-shadow: inset -1px 0 0 var(--c-line-strong);
+}
+.is-scroll:not(.no-sticky) tbody tr > :first-child { background: var(--c-surface); }
+.is-scroll:not(.no-sticky) thead tr:first-child > :first-child { background: var(--c-bg); }
+.is-scroll:not(.no-sticky) tbody tr:hover > :first-child { background: var(--c-accent-soft); }
+.is-scroll .table-scroll { -webkit-overflow-scrolling: touch; }
 
 /* Callouts */
 .callout { border-left: 3px solid currentColor; padding: 10px 14px; margin: 0 0 1.25rem; border-radius: 0 6px 6px 0; font-size: .9375rem; }
