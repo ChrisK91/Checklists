@@ -125,3 +125,24 @@ Sentence case everywhere. No upper-case text transforms.
 - Staticman and the comment partials are removed (`staticman.yml`, `data/comments/`, comment templates, i18n strings).
 - Lunr search stays (client-side, offline index).
 - All existing URLs are kept. A build check compares the generated file list with the current site's.
+
+## Print
+
+Checklists are printed and carried, so every page has a print layout:
+
+- Only the page content: header, footer, table of contents and the table switch are hidden.
+- Black on white in any colour mode, 10 pt body text, A4 margins of 14 mm.
+- A small source line at the top: `medist.org · <page address>`, plus the "Updated" date from the page head.
+- External links are followed by their address in small grey type.
+- Headings never end a page; tables, callouts and calculator results are not split across pages.
+- Wide tables print fitted to the page width.
+
+## Hyphenation
+
+- German pages: body text, list items and the lead are hyphenated (`hyphens: auto`, words of 8+ letters only), because long compounds leave ragged lines on phones.
+- Phones, both languages: table cells are hyphenated.
+- Headings are never hyphenated.
+
+## "Updated" date
+
+The date comes from the page's `lastmod` front-matter field if there is one, otherwise from the last git commit that touched the file (`config.toml`: `lastmod = ['lastmod', ':git', 'date', 'publishDate']`). Setting `lastmod` lets the author decide when a page counts as revised; typo fixes then do not change the date.

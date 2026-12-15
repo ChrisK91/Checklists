@@ -6,13 +6,15 @@ I have **not** changed these.
 
 | # | File | Issue | Suggested fix |
 |---|---|---|---|
-| N10 | `content/checklists/hyperkalemia.md` | Not an error: the front-matter description is identical to the first paragraph, so the page shows the same text twice (as the lead under the title and as the first paragraph). Other pages have a short description. | Shorten the description, e.g. "Assessment and treatment of hyperkalemia." |
+| N12 | `content/checklists/hyperkalemia.md` | "The first **cause** of action however, is to shift the potassium into the cells." Probably "course of action". | "The first course of action, however, is to shift potassium into the cells." |
+| N13 | `content/checklists/hyperkalemia.md` | Not an error: `postid:` appears twice in the front matter. It was used by the comment system and is dropped with Staticman, so it does no harm. | Remove both lines during the Staticman removal (no visible change). |
 | N11 | `content/checklists/inr mechanical valves.en.md`, `.de.md`, `hyperkalemia.md` | Not an error: the raw HTML tables carry layout classes from the old theme (`max-w-[100px]`, `w-1/5`, `text-gray-500`, `hover:bg-gray-200`, …). `max-w-[100px]` is what squeezed the first INR column on phones. The new theme ignores width limits inside tables, so nothing needs to change; the classes could be removed later for tidiness. | No action needed. |
 
 ## Done (approved in the fourth review)
 
 | # | File | Change |
 |---|---|---|
+| N10 | `hyperkalemia.md` | Description shortened to "Assessment and treatment of hyperkalemia." |
 | N5 | `nutrition.html`, `nutrition.de.html` | Devine factor 0.9 → 0.91 in the description, comments and calculation. |
 | N6 | `perfurate.md`, `perfurate.de.md` | `description` field added (first sentence of the page); full stop added to the German sentence. |
 | N7 | `niv.md`, `niv.de.md` | I:E 1:2 to 1:2.5 (DE 1:2 bis 1:2,5). |

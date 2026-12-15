@@ -1,7 +1,7 @@
 ---
 title: Hyperkalemia
 date: 2021-09-12
-description: Hyperkalemia is a common clinical problem, caused by the inability to excrete potassium due to renal impairment or drugs. The therapy is ultimately to increase potassium excretion, either via medications or by dialysis
+description: Assessment and treatment of hyperkalemia.
 tags: [checklist, general, endocrinology]
 toc: True
 comments: true

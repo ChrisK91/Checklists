@@ -335,3 +335,52 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-
 .download { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 0 0 1rem; }
 .notice { border: 1px dashed var(--c-line-strong); border-radius: 8px; padding: 16px; color: var(--c-muted); }
 .lang-alt { margin-top: 24px; font-size: .875rem; color: var(--c-muted); }
+
+/* ---------- Hyphenation ----------
+   German compound words break into ragged lines on narrow screens.
+   Body text in German pages is hyphenated; on phones, table cells in both languages. */
+:lang(de) .prose p, :lang(de) .prose li, :lang(de) .lead, :lang(de) .intro p {
+  -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 4 3;
+}
+@media (max-width: 767px) {
+  .table-wrap th, .table-wrap td { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 4 3; }
+}
+
+/* ---------- Print ----------
+   Checklists are printed and carried. Only the page content, black on white,
+   with the source address at the top and link targets after external links. */
+.print-source { display: none; }
+@media print {
+  :root:not(#print) { /* id-level specificity: wins over the dark-mode tokens */
+    color-scheme: light;
+    --c-bg: #fff; --c-surface: #fff; --c-ink: #000; --c-text: #000; --c-muted: #444;
+    --c-line: #bbb; --c-line-strong: #777; --c-accent: #000; --c-accent-soft: #fff; --c-brand: #000;
+    --c-checklist: #000; --c-calculator: #000;
+    --c-warn: #000; --c-warn-bg: #fff; --c-danger: #000; --c-danger-bg: #fff;
+  }
+  @page { margin: 14mm 14mm 16mm; }
+  html, body { background: #fff; color: #000; }
+  body { font-size: 10pt; line-height: 1.45; }
+  .site-header, .site-footer, .toc, details.toc-mobile, .table-tools, .lang-alt, .btn { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .with-toc { display: block; }
+  .measure { max-width: none; }
+  .print-source { display: block; font-size: 8pt; color: #444; margin: 0 0 8pt; }
+  .eyebrow a { text-decoration: none; }
+  h1 { font-size: 18pt; }
+  h2 { font-size: 13pt; margin-top: 14pt; }
+  h3 { font-size: 11pt; }
+  h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  table, tr, .callout, .calc, .result { break-inside: avoid; page-break-inside: avoid; }
+  .table-scroll { overflow: visible; border-color: #999; border-radius: 0; }
+  .is-scroll table { width: 100%; }
+  .is-scroll th, .is-scroll td { min-width: 0; max-width: none; position: static !important; box-shadow: none !important; }
+  thead th { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tbody tr:hover td { background: none; }
+  a { color: #000; text-decoration: underline; }
+  .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #444; word-break: break-all; }
+  .callout { border-left-width: 2pt; padding: 4pt 8pt; }
+  .calc { border-color: #999; padding: 8pt; }
+  input, select { border-color: #777 !important; }
+}

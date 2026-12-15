@@ -1,4 +1,5 @@
 <header class="page-head">
+  <p class="print-source">medist.org · {{ .Permalink }}</p>
   <p class="eyebrow">
     {{ if eq .Section "checklists" }}<span class="type-checklist">{{ i18n "checklist" | humanize }}</span>{{ else if eq .Section "calculators" }}<span class="type-calculator">{{ i18n "calculators" | humanize }}</span>{{ end }}
     {{ range .Params.tags }}{{ if not (in (slice "checklist" "calculators") .) }}<a href="{{ printf "tags/%s" (urlize .) | relLangURL }}">{{ . | i18n | default . }}</a>{{ end }}{{ end }}
