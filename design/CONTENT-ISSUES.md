@@ -6,7 +6,7 @@ I have **not** changed these.
 
 | # | File | Issue | Suggested fix |
 |---|---|---|---|
-| N11 | `content/checklists/inr mechanical valves.en.md`, `.de.md`, `hyperkalemia.md` | Not an error: the raw HTML tables carried layout classes from the old theme (`max-w-[100px]`, `w-1/5`, `text-gray-500`, …). | Done: old classes removed; number cells marked `class="num"` (centred), row headers `class="rowhead"`. Text unchanged. |
+| N14 | `content/calculators/abg.de.html` | Typo: "Berechnet das **erwartetete** p<sub>a</sub>CO<sub>2</sub> …" | "erwartete" |
 
 ## Done (approved in the fifth review)
 
@@ -63,6 +63,10 @@ Technical:
 Check: every heading anchor on every page was compared before and after these edits; none changed.
 
 ## Cleanup (sixth review)
+
+| # | File | Issue | Result |
+|---|---|---|---|
+| N11 | `content/checklists/inr mechanical valves.en.md`, `.de.md`, `hyperkalemia.md` | Not an error: the raw HTML tables carried layout classes from the old theme (`max-w-[100px]`, `w-1/5`, `text-gray-500`, …). | Done: old classes removed; number cells marked `class="num"` (centred), row headers `class="rowhead"`. Text unchanged. |
 
 - Unused front-matter keys `comments:` and `postid:` (comment system) removed from all content files. No visible change.
 - N11 table classes removed, see above.

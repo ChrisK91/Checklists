@@ -15,7 +15,7 @@ layout: noprose
             <div class="fields">
                 <div class="field">
                     <label for="age">age</label>
-                    <div class="input"><input id="age" type="number" inputmode="numeric" x-model.number="age"><span class="unit">years</span></div>
+                    <div class="input"><input id="age" type="text" inputmode="decimal" autocomplete="off" x-num="age"><span class="unit">years</span></div>
                 </div>
                 <div class="field">
                     <span class="label">Sex</span>
@@ -61,7 +61,7 @@ layout: noprose
             <output class="score-value" x-text="medist.show(valid, psi)"></output>
             <p class="score-text"><strong x-text="medist.show(valid, 'Risk Class ' + riskClass + ':')"></strong> <span x-text="valid ? riskClassText : ''"></span></p>
         </div>
-        <p class="calc-actions"><button class="btn" type="button" x-on:click="resetForm">Reset</button></p>
+        <p class="calc-actions"><button class="btn" type="button" x-on:click="resetForm(); $dispatch('medist-clear')">Reset</button></p>
     </section>
 </div>
 

@@ -84,3 +84,6 @@ other = 'Seite nicht gefunden'
 other = 'Medikamentendaten für die App'
 [getOnGooglePlay]
 other = 'Jetzt bei Google Play'
+
+[clear]
+other = 'Leeren'
