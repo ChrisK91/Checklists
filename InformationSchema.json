@@ -1,0 +1,315 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Information",
+  "type": "object",
+  "description": "Contains general information",
+  "additionalProperties": false,
+  "required": [
+    "Version",
+    "MedicationData"
+  ],
+  "properties": {
+    "Website": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Points to the Source-Website of the current medication data",
+      "format": "uri"
+    },
+    "Author": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "The author of the current medication data"
+    },
+    "Disclaimer": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "A disclaimer, that should be displayed. It needs to be accepted, before the supplied data is used any further."
+    },
+    "About": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "A description of the current medication data"
+    },
+    "Version": {
+      "type": "string",
+      "description": "The version of the current medication data can be used to check, if updates are required.\nMust conform to semantic versioning (https://semver.org/).",
+      "minLength": 1
+    },
+    "LastUpdated": {
+      "type": "string",
+      "description": "When the current data was last updated",
+      "format": "date-time"
+    },
+    "MedicationData": {
+      "type": "array",
+      "description": "List of all medications",
+      "items": {
+        "$ref": "#/definitions/MedicationData"
+      }
+    }
+  },
+  "definitions": {
+    "MedicationData": {
+      "type": "object",
+      "description": "Information for a single medication entry  ",
+      "additionalProperties": false,
+      "required": [
+        "Name",
+        "Preparations"
+      ],
+      "properties": {
+        "Name": {
+          "type": "string",
+          "description": "The Medications name. The name should be in english and might be used to match other entries.",
+          "minLength": 1
+        },
+        "Aliases": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Aliases or other names for the same medication. For localized aliases, see \nThese might also be brand names.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Categories": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Categories of the current medication might be used to group medications on a display control, to color them differently or to filter them.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "LocalizedAliases": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Localized Names of the current substance. Might contain multiple names for the same substance.\nThese might also be brand names.",
+          "items": {
+            "$ref": "#/definitions/LocalizedString"
+          }
+        },
+        "Description": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "An optional description or comment regarding this entry"
+        },
+        "LocalizedDescriptions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Localized descriptions for the medication",
+          "items": {
+            "$ref": "#/definitions/LocalizedString"
+          }
+        },
+        "Preparations": {
+          "type": "array",
+          "description": "The mediaction contained in this dataset",
+          "items": {
+            "$ref": "#/definitions/MedicationPreparation"
+          }
+        },
+        "TargetUnits": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "The target units for this medication, e.g. \"mg/kg/min\", \"mg/h\", \"I.U./kg/h\"\nCan be used to highlight input elements or perform calculations.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "DoseRecommendations": {
+          "description": "Recommended dose ranges (min/max) for common clinical usage.\nNote: Units must match the value semantics, e.g. \"µg/kg/min\", \"mg/kg/h\", \"IU/h\".",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/DoseInformation"
+            }
+          ]
+        }
+      }
+    },
+    "LocalizedString": {
+      "type": "object",
+      "description": "Represents information about a localized string",
+      "additionalProperties": false,
+      "required": [
+        "Culture",
+        "Value"
+      ],
+      "properties": {
+        "Culture": {
+          "type": "string",
+          "description": "The culture of the current string, which should be resolvable according to https://www.rfc-editor.org/info/bcp47",
+          "minLength": 1
+        },
+        "Value": {
+          "type": "string",
+          "description": "The content of the localized string",
+          "minLength": 1
+        }
+      }
+    },
+    "MedicationPreparation": {
+      "type": "object",
+      "description": "Information about how a certain medication is prepared. This is targeted towards i.v. mixtures currently.",
+      "additionalProperties": false,
+      "required": [
+        "Volume",
+        "Dose"
+      ],
+      "properties": {
+        "Volume": {
+          "description": "The total volume of the preparation",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        },
+        "Dose": {
+          "description": "The total amount of active ingredient of the preparation",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        }
+      }
+    },
+    "UnitNumber": {
+      "type": "object",
+      "description": "Represents a number with an associated unit",
+      "additionalProperties": false,
+      "required": [
+        "Value",
+        "Unit"
+      ],
+      "properties": {
+        "Value": {
+          "type": "number",
+          "description": "The value",
+          "format": "decimal"
+        },
+        "Unit": {
+          "type": "string",
+          "description": "The associated SI-unit. In Addition to an SI-unit, this can also be \"IU\" to refer to international units.\nConsuming applications should take care, to not attempt to convert IU to a different SI-unit.",
+          "minLength": 1
+        }
+      }
+    },
+    "DoseInformation": {
+      "type": "object",
+      "description": "Contains information about minimum and maximum doses for a certain medication",
+      "additionalProperties": false,
+      "properties": {
+        "MinimumDosePerMinute": {
+          "description": "Minimum dose per minute",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        },
+        "MaximumDosePerMinute": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        },
+        "MinimumDosePerHour": {
+          "description": "Minimum dose per hour",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        },
+        "MaximumDosePerHour": {
+          "description": "Maximum dose per hour",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        },
+        "MinimumDosePerMinutePerKilogram": {
+          "description": "Minimum dose per minute per kilogram",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        },
+        "MaximumDosePerMinutePerKilogram": {
+          "description": "Maximum dose per minute per kilogram",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        },
+        "MinimumDosePerHourPerKilogram": {
+          "description": "Minimum dose per hour per kilogram",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        },
+        "MaximumDosePerHourPerKilogram": {
+          "description": "Maximum dose per hour per kilogram",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/UnitNumber"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
