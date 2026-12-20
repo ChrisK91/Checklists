@@ -1,77 +1,49 @@
 ---
 title: Angiotensin II (Giapreza)
 date: 2026-12-20
-description: Laufrate und Dosis von Angiotensin II (Giapreza) für Initialeinstellung, Responder-Erkennung nach einer Stunde (AIMRITE) und Anpassung der Laufrate.
+description: Startrate, Titrationsschritte und Responder-Erkennung (AIMRITE) für Angiotensin II (Giapreza).
 tags: [calculators, general, infectiology]
 layout: noprose
 ---
-<!-- LTeX: language=de-DE -->
 <div x-data="giaprezaCalc()">
-    <div class="callout warn"><p>Rechenhilfe, kein Ersatz für die Fachinformation. Gewicht, Konzentration und Pumpeneinstellung vor dem Start unabhängig kontrollieren (Vier-Augen-Prinzip).</p></div>
-
     <section class="calc">
-        <h2>1. Initialeinstellung</h2>
-        <p class="desc">Rechnet die Dosis (ng/kg/min) in die Pumpenrate (ml/h) um. Empfohlene Startdosis laut <a href="https://www.ema.europa.eu/de/medicines/human/EPAR/giapreza">Fachinformation</a>: 20 ng/kg/min. Die Werte gelten für das Gewicht und die Konzentration, die hier eingegeben werden, und werden in den Abschnitten 2 und 3 weiterverwendet.</p>
-
+        <h2>1. Start</h2>
         <div class="fields">
             <div class="field">
                 <label for="gp-weight">Körpergewicht</label>
                 <div class="input"><input id="gp-weight" type="text" inputmode="decimal" autocomplete="off" x-num="weight"><span class="unit">kg</span></div>
             </div>
-            <div class="field">
-                <label for="gp-dose">Dosis</label>
-                <div class="input"><input id="gp-dose" type="text" inputmode="decimal" autocomplete="off" data-keep x-num="dose"><span class="unit">ng/kg/min</span></div>
+        </div>
+        <div class="field">
+            <span class="label">Konzentration</span>
+            <div class="radios stack">
+                <label><input type="radio" name="gp-conc" value="5000" x-model="conc"> 5.000 ng/ml (1 ml in 500 ml)</label>
+                <label><input type="radio" name="gp-conc" value="10000" x-model="conc"> 10.000 ng/ml (1 ml in 250 ml, 2 ml in 500 ml)</label>
             </div>
         </div>
-        <div class="field" style="margin-top:16px">
-            <span class="label">Konzentration der Infusionslösung (NaCl 0,9 %)</span>
-            <div class="radios" style="flex-direction:column;align-items:flex-start;gap:0">
-                <label style="min-height:44px"><input type="radio" name="gp-conc" value="5000" x-model="conc"> 5.000 ng/ml: 1 ml (2,5 mg) in 500 ml</label>
-                <label style="min-height:44px"><input type="radio" name="gp-conc" value="10000" x-model="conc"> 10.000 ng/ml, bei Flüssigkeitsrestriktion: 1 ml (2,5 mg) in 250 ml oder 2 ml (5 mg) in 500 ml</label>
-            </div>
-        </div>
-
-        <div class="callout danger" x-show="valid1 && dose > 80" x-cloak><p><span class="callout-title">Dosis über 80 ng/kg/min</span>Über der Obergrenze der Fachinformation, auch in den ersten 3 Stunden.</p></div>
-        <div class="callout warn" x-show="valid1 && dose > 40 && dose <= 80" x-cloak><p><span class="callout-title">Dosis über 40 ng/kg/min</span>Fachinformation: Bis 80 ng/kg/min nur in den ersten 3 Stunden, die Erhaltungsdosis soll 40 ng/kg/min nicht überschreiten. Der Pocket Guide nennt 40 ng/kg/min als Maximum.</p></div>
-        <div class="callout warn" x-show="weight !== '' && (weight < 30 || weight > 250)" x-cloak><p><span class="callout-title">Gewicht prüfen</span>Das eingegebene Gewicht ist ungewöhnlich.</p></div>
-
         <div class="results">
             <div class="result">
-                <span class="name">Laufrate</span>
-                <output class="value"><span x-text="medist.show(valid1, rate(dose).toFixed(1))"></span><small x-show="valid1">ml/h</small></output>
-                <span class="formula" x-text="medist.show(valid1, 'Dosis × Gewicht × 60 ÷ Konzentration = ' + dose + ' × ' + weight + ' × 60 ÷ ' + Number(conc))"></span>
-            </div>
-            <div class="result">
-                <span class="name">Dosis bei gerundeter Rate (0,1 ml/h)</span>
-                <output class="value"><span x-text="medist.show(valid1, effDose.toFixed(2))"></span><small x-show="valid1">ng/kg/min</small></output>
-                <span class="formula">Pumpen stellen meist nur 0,1 ml/h ein, bei kleinen Dosen weicht die Dosis dadurch merklich ab.</span>
-            </div>
-            <div class="result">
-                <span class="name">Wirkstoffmenge im Beutel</span>
-                <output class="value value-text" x-text="Number(conc) === 5000 ? '1 ml Giapreza in 500 ml' : '1 ml in 250 ml oder 2 ml in 500 ml'"></output>
-                <span class="formula">Lösung nach 24 Stunden verwerfen. Zentralvenöser Zugang empfohlen.</span>
+                <span class="name">Startrate (20 ng/kg/min)</span>
+                <output class="value"><span x-text="medist.show(wOk, rate(20).toFixed(1))"></span><small x-show="wOk">ml/h</small></output>
+                
             </div>
         </div>
-
-        <h3 class="calc-sub">Laufraten für dieses Gewicht</h3>
-        <div class="table-wrap"><div class="table-scroll">
-            <table>
-                <thead><tr><th>Dosis</th><th class="num">Laufrate</th></tr></thead>
-                <tbody>
-                    <template x-for="d in table" :key="d">
-                        <tr>
-                            <td x-text="medist.show(true, d) + ' ng/kg/min'"></td>
-                            <td class="num" x-text="medist.show(wOk, rate(d).toFixed(1)) + (wOk ? ' ml/h' : '')"></td>
-                        </tr>
-                    </template>
-                </tbody>
-            </table>
-        </div></div>
+        <p class="desc">MAD vor dem Start notieren. Dosen der anderen Vasopressoren bis zur Kontrolle nach 1 Stunde konstant halten.</p>
     </section>
 
     <section class="calc">
-        <h2>2. Responder nach 1 Stunde (AIMRITE)</h2>
-        <p class="desc">Genau 1 Stunde nach Start, auch wenn der Ziel-MAD früher erreicht wurde. Der AIMRITE-Index (Zunahme des MAD pro ng/kg/min Dosis) stammt aus retrospektiven Analysen von ATHOS-3 und einer Kohorte der Mayo Clinic und ist nicht prospektiv validiert.</p>
+        <h2>2. Titration und Responder nach 1 h</h2>
+        <div class="results">
+            <div class="result">
+                <span class="name">Schritt (5 ng/kg/min)</span>
+                <output class="value"><span x-text="medist.show(wOk, rate(5).toFixed(1))"></span><small x-show="wOk">ml/h</small></output>
+            </div>
+            <div class="result">
+                <span class="name">Maximum (40 ng/kg/min)</span>
+                <output class="value"><span x-text="medist.show(wOk, rate(40).toFixed(1))"></span><small x-show="wOk">ml/h</small></output>
+                <span class="formula" x-text="medist.show(wOk, 'in den ersten 3 h bis 80 ng/kg/min = ' + rate(80).toFixed(1) + ' ml/h')"></span>
+            </div>
+        </div>
 
         <div class="fields">
             <div class="field">
@@ -79,88 +51,30 @@ layout: noprose
                 <div class="input"><input id="gp-base" type="text" inputmode="decimal" autocomplete="off" x-num="base"><span class="unit">mmHg</span></div>
             </div>
             <div class="field">
-                <label for="gp-map1">MAD nach 1 Stunde</label>
+                <label for="gp-map1">MAD nach 1 h</label>
                 <div class="input"><input id="gp-map1" type="text" inputmode="decimal" autocomplete="off" x-num="map1"><span class="unit">mmHg</span></div>
             </div>
             <div class="field">
-                <label for="gp-dose1">Dosis nach 1 Stunde</label>
-                <div class="input"><input id="gp-dose1" type="text" inputmode="decimal" autocomplete="off" x-num="dose1"><span class="unit">ng/kg/min</span></div>
-                <span class="hint">Dosis nach der letzten Titration</span>
+                <label for="gp-rate1">Pumpe nach 1 h</label>
+                <div class="input"><input id="gp-rate1" type="text" inputmode="decimal" autocomplete="off" x-num="rate1"><span class="unit">ml/h</span></div>
             </div>
         </div>
-        <fieldset class="checks" style="margin-top:12px">
-            <label class="check"><input type="checkbox" id="gp-constant" x-model="constant"> <span>Die Dosen aller anderen Vasopressoren waren zwischen beiden Messungen konstant</span></label>
-        </fieldset>
-
         <div class="results">
             <div class="result">
-                <span class="name">ΔMAD</span>
-                <output class="value"><span x-text="medist.show(valid2, delta)"></span><small x-show="valid2">mmHg</small></output>
-                <span class="formula">MAD nach 1 Stunde − MAD vor Start</span>
+                <span class="name">Dosis nach 1 h</span>
+                <output class="value"><span x-text="medist.show(valid2, dose1.toFixed(1))"></span><small x-show="valid2">ng/kg/min</small></output>
             </div>
             <div class="result">
-                <span class="name">AIMRITE-Index</span>
+                <span class="name">AIMRITE</span>
                 <output class="value"><span x-text="medist.show(valid2, aimrite.toFixed(2))"></span><small x-show="valid2">mmHg pro ng/kg/min</small></output>
-                <span class="formula">ΔMAD ÷ Dosis nach 1 Stunde. Orientierungswert 0,90</span>
+                <span class="formula">(MAD nach 1 h − MAD vor Start) ÷ Dosis; nur bei konstanten Vasopressoren, nicht prospektiv validiert</span>
             </div>
         </div>
 
-        <div class="callout warn" x-show="valid2 && !constant" x-cloak><p><span class="callout-title">Nicht verwertbar</span>Der Index gilt nur, wenn die Dosen aller begleitenden Vasopressoren (Noradrenalin, Adrenalin, Vasopressin u. a.) bei beiden Messungen konstant waren.</p></div>
-        <div class="callout note" x-show="valid2 && constant && aimrite >= 0.9" x-cloak><p><span class="callout-title">Voraussichtlich Responder</span>Giapreza fortsetzen.</p></div>
-        <div class="callout warn" x-show="valid2 && constant && aimrite >= 0.85 && aimrite < 0.9" x-cloak><p><span class="callout-title">Grenzbereich</span>Nahe der Schwelle (ca. 0,85 bis 0,90) kann Giapreza dennoch nutzen. Gesamtbild beurteilen.</p></div>
-        <div class="callout danger" x-show="valid2 && constant && aimrite < 0.85" x-cloak><p><span class="callout-title">Voraussichtlich resistent</span>Das Absetzen von Giapreza sollte im Rahmen des gesamten klinischen Zustands erwogen werden.</p></div>
-        <p class="desc" x-show="valid2" x-cloak>Nach kürzlicher ARB-Gabe können Patienten anfangs durch Rezeptorkonkurrenz nicht ansprechend erscheinen und sprechen bei höheren Dosen oft doch an. Nach ACE-Hemmer-Gabe ist das Ansprechen eher verstärkt.</p>
-    </section>
-
-    <section class="calc">
-        <h2>3. Anpassung der Laufrate</h2>
-        <p class="desc">Verwendet das Gewicht und die Konzentration aus Abschnitt 1. Beurteilung 5 Minuten nach jeder Änderung. Üblicher Ziel-MAD bei schwerkranken Patienten: 65 bis 75 mmHg.</p>
-
-        <div class="callout warn" x-show="!wOk" x-cloak><p>Zuerst in Abschnitt 1 das Körpergewicht eingeben.</p></div>
-
-        <div class="fields">
-            <div class="field">
-                <label for="gp-cur-dose">Aktuelle Dosis</label>
-                <div class="input"><input id="gp-cur-dose" type="text" inputmode="decimal" autocomplete="off" x-num="curDose"><span class="unit">ng/kg/min</span></div>
-            </div>
-            <div class="field">
-                <label for="gp-cur-map">Aktueller MAD</label>
-                <div class="input"><input id="gp-cur-map" type="text" inputmode="decimal" autocomplete="off" x-num="curMap"><span class="unit">mmHg</span></div>
-            </div>
-            <div class="field">
-                <label for="gp-target">Ziel-MAD</label>
-                <div class="input"><input id="gp-target" type="text" inputmode="decimal" autocomplete="off" data-keep x-num="target"><span class="unit">mmHg</span></div>
-            </div>
-        </div>
-
-        <div class="results">
-            <div class="result">
-                <span class="name">Aktuelle Laufrate</span>
-                <output class="value"><span x-text="medist.show(valid3, rate(curDose).toFixed(1))"></span><small x-show="valid3">ml/h</small></output>
-            </div>
-        </div>
-
-        <div class="callout danger" x-show="valid3 && curMap >= 100" x-cloak><p><span class="callout-title">Hypertonie (MAD ≥ 100 mmHg)</span>Nicht weiter steigern. Pocket Guide: Noradrenalin bis zum Ziel-MAD reduzieren, Giapreza bei 20 ng/kg/min belassen. Fachinformation: Giapreza abwärts titrieren, die Hypertonie klingt schnell ab (Halbwertszeit unter 1 Minute).</p></div>
-        <div class="callout warn" x-show="valid3 && curMap < target && curDose < 40" x-cloak><p><span class="callout-title">MAD unter Ziel</span>Dosis alle 5 Minuten um 5 ng/kg/min erhöhen (Pocket Guide, Maximum 40). Die Fachinformation erlaubt Schritte bis 15 ng/kg/min.</p></div>
-        <div class="callout danger" x-show="valid3 && curMap < target && curDose >= 40" x-cloak><p><span class="callout-title">MAD unter Ziel bei 40 ng/kg/min oder mehr</span>Volumenstatus und Herzzeitvolumen neu bewerten, Noradrenalin schrittweise erhöhen, ggf. dritten Vasopressor erwägen. Die Fachinformation lässt in den ersten 3 Stunden bis 80 ng/kg/min zu, danach höchstens 40.</p></div>
-        <div class="callout note" x-show="valid3 && curMap >= target && curMap < 100" x-cloak><p><span class="callout-title">MAD im Ziel</span>Dosis halten. Wenn der Zustand es erlaubt: Noradrenalin schrittweise auf 0,10 µg/kg/min reduzieren, danach Giapreza stufenweise ausschleichen (nicht abrupt, Rebound-Hypotonie), zuletzt Noradrenalin. Immer die niedrigste Dosis wählen, die den Ziel-MAD hält.</p></div>
-
-        <h3 class="calc-sub">Mögliche Stufen</h3>
-        <div class="table-wrap"><div class="table-scroll">
-            <table>
-                <thead><tr><th>Schritt</th><th class="num">Dosis</th><th class="num">Laufrate</th></tr></thead>
-                <tbody>
-                    <template x-for="s in steps" :key="s.label">
-                        <tr>
-                            <td><span x-text="s.label"></span><small x-text="s.note"></small></td>
-                            <td class="num" x-text="medist.show(valid3, s.dose) + (valid3 ? ' ng/kg/min' : '')"></td>
-                            <td class="num" x-text="medist.show(valid3, s.rate) + (valid3 ? ' ml/h' : '')"></td>
-                        </tr>
-                    </template>
-                </tbody>
-            </table>
-        </div></div>
-        <p class="desc">Giapreza nicht abrupt absetzen. Nach dem Absetzen: Rebound-Hypotonie beachten, bei erneutem Bedarf Giapreza nur innerhalb von 48 Stunden wieder beginnen (Pocket Guide).</p>
+        <div class="callout warn" x-show="valid2 && dose1 > 80" x-cloak><p><span class="callout-title">Dosis über 80 ng/kg/min</span>Pumpenrate und Konzentration prüfen.</p></div>
+        <div class="callout note" x-show="valid2 && aimrite >= 0.9" x-cloak><p><span class="callout-title">Responder</span>Noradrenalin auf 0,10 µg/kg/min reduzieren, danach Giapreza in Schritten von 5 ng/kg/min (<span x-text="medist.show(wOk, rate(5).toFixed(1))"></span> ml/h) reduzieren.</p></div>
+        <div class="callout warn" x-show="valid2 && aimrite >= 0.85 && aimrite < 0.9" x-cloak><p><span class="callout-title">Grenzbereich (0,85 bis 0,90)</span>Nutzen weiterhin möglich, im Gesamtbild beurteilen.</p></div>
+        <div class="callout danger" x-show="valid2 && aimrite < 0.85" x-cloak><p><span class="callout-title">Voraussichtlich resistent</span>Absetzen erwägen.</p></div>
     </section>
 </div>
 
@@ -168,16 +82,10 @@ layout: noprose
 function giaprezaCalc() {
     return {
         weight: '',
-        dose: 20,
         conc: '5000',
         base: '',
         map1: '',
-        dose1: '',
-        constant: false,
-        curDose: '',
-        curMap: '',
-        target: 65,
-        table: [1.25, 5, 10, 15, 20, 25, 30, 35, 40],
+        rate1: '',
         rate: function (d) {
             // ml/h = dose [ng/kg/min] * weight [kg] * 60 [min/h] / concentration [ng/ml]
             return d * this.weight * 60 / Number(this.conc);
@@ -185,42 +93,15 @@ function giaprezaCalc() {
         get wOk() {
             return medist.ok(this.weight) && this.weight > 0;
         },
-        get valid1() {
-            return this.wOk && medist.ok(this.dose) && this.dose > 0;
-        },
-        get effDose() {
-            var rounded = Math.round(this.rate(this.dose) * 10) / 10;
-            return rounded * Number(this.conc) / (60 * this.weight);
-        },
         get valid2() {
-            return medist.ok(this.base, this.map1, this.dose1) && this.dose1 > 0;
+            return this.wOk && medist.ok(this.base, this.map1, this.rate1) && this.rate1 > 0;
         },
-        get delta() {
-            return this.map1 - this.base;
+        get dose1() {
+            return this.rate1 * Number(this.conc) / (60 * this.weight);
         },
         get aimrite() {
-            // mean arterial pressure rise per ng/kg/min, reference value about 0.90
-            return this.delta / this.dose1;
-        },
-        get valid3() {
-            return this.wOk && medist.ok(this.curDose, this.curMap, this.target) && this.curDose >= 0;
-        },
-        get steps() {
-            var self = this;
-            var cur = this.valid3 ? this.curDose : 0;
-            function row(label, note, change) {
-                var d = Math.max(0, cur + change);
-                var n = note;
-                if (change < 0 && cur + change <= 0) { n = 'Infusion beendet'; }
-                if (change > 0 && d > 40) { n = 'über 40: nur in den ersten 3 Stunden, höchstens 80'; }
-                return { label: label, note: n, dose: Number(d.toFixed(2)), rate: self.valid3 ? self.rate(d).toFixed(1) : '' };
-            }
-            return [
-                row('−15', 'Fachinformation: größter Schritt abwärts', -15),
-                row('−5', 'Pocket Guide: Ausschleichen', -5),
-                row('+5', 'Pocket Guide: alle 5 Minuten', 5),
-                row('+15', 'Fachinformation: größter Schritt aufwärts', 15)
-            ];
+            // MAP rise per ng/kg/min; reference value about 0.90
+            return (this.map1 - this.base) / this.dose1;
         }
     };
 }
