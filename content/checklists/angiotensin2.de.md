@@ -1,8 +1,8 @@
 ---
 title: Angiotensin II (Giapreza)
 date: 2026-12-20
-description: Indikation, Kontraindikationen und Ablauf bei Angiotensin II (Giapreza) im refraktären distributiven Schock.
-tags: [checklist, general, infectiology]
+description: Indikation, Kontraindikationen und Ablauf bei Angiotensin II (Giapreza) im refraktären distributiven Schock
+tags: [checklist, general]
 toc: True
 ---
 
