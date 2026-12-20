@@ -1,12 +1,12 @@
 ---
 title: Angiotensin II (Giapreza)
 date: 2026-12-20
-description: Indikation, Kontraindikationen und Ablauf bei Angiotensin II (Giapreza) im refraktären distributiven Schock
+description: Indikation, Kontraindikationen und Dosierung bei Angiotensin II (Giapreza) im refraktären distributiven Schock
 tags: [checklist, general]
 toc: True
 ---
 
-Rechenhilfe für Laufrate und Responder-Erkennung: [Rechner]({{< relref "calculators/angiotensin2" >}}). Quellen: [Fachinformation](https://www.ema.europa.eu/de/medicines/human/EPAR/giapreza), Zulassungsstudie ATHOS-3 ([Khanna et al., N Engl J Med 2017](https://doi.org/10.1056/NEJMoa1704154)).
+Rechenhilfe für Laufrate und Responder-Erkennung: [Rechner]({{< relref "calculators/angiotensin2" >}})
 
 ## Indikation
 
@@ -37,3 +37,7 @@ Rechenhilfe für Laufrate und Responder-Erkennung: [Rechner]({{< relref "calcula
   - < 0,85: wahrscheinlich kein Ansprechen, Absetzen erwägen
 - **Ausschleichen:** Noradrenalin auf 0,10 µg/kg/min, dann Angiotensin II in Schritten von 5 ng/kg/min, nicht abrupt absetzen (Rebound-Hypotonie)
 - **Überwachen:** MAD, Endorganperfusion, Ischämie- und Thrombosezeichen
+
+## Quellen:
+- [Fachinformation](https://www.ema.europa.eu/de/medicines/human/EPAR/giapreza)
+- Zulassungsstudie ATHOS-3 ([Khanna et al., N Engl J Med 2017](https://doi.org/10.1056/NEJMoa1704154)).
