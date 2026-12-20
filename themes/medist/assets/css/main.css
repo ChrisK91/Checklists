@@ -462,11 +462,51 @@ fieldset.checks .fields { margin-bottom: 8px; }
 .score-text { margin: 0; }
 .calc-actions { margin: 16px 0 0; }
 [x-cloak] { display: none !important; }
-.radios.stack { flex-direction: column; align-items: flex-start; gap: 0; }
-.radios.stack label { min-height: 44px; }
-.calc .fields + .field { margin-top: 16px; }
-.calc .results + .desc { margin: 12px 0 0; }
-.calc .results + .fields { margin-top: 16px; }
+/* Flow calculator (Giapreza): one panel, numbered steps joined by arrow lines */
+.calc.flow { padding-top: 16px; }
+.calc .step-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 1.0625rem; margin: 0 0 12px; }
+.step-no { flex: none; width: 22px; height: 22px; border: 1px solid var(--c-line-strong); border-radius: 50%; display: inline-grid; place-items: center; font: 600 .8125rem/1 var(--font-sans); color: var(--c-ink); }
+.flow-link { margin: 12px 0; padding: 8px 0 8px 10px; border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); font-size: .875rem; font-weight: 600; color: var(--c-muted); }
+.flow .results { margin-top: 12px; }
+.flow .result { padding: 8px 0; }
+.result .name small { color: var(--c-muted); font-size: .8125rem; margin-left: 4px; }
+.flow p.hint { margin: 6px 0 0; font-size: .8125rem; color: var(--c-muted); }
+.fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fields.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fields.three .input input { padding: 0 40px 0 8px; }
+.fields.three .input .unit { right: 8px; font-size: .75rem; }
+fieldset.seg-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset.seg-field legend { display: block; padding: 0; margin-bottom: 6px; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--c-ink); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; height: 44px; border: 1px solid var(--c-line-strong); border-radius: 6px; overflow: hidden; }
+.seg label { position: relative; display: grid; place-items: center; margin: 0; cursor: pointer; font-size: 1rem; font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--c-text); }
+.seg label + label { border-left: 1px solid var(--c-line-strong); }
+.seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--c-accent-soft); color: var(--c-ink); font-weight: 600; border-bottom: 3px solid var(--c-accent); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+.ladder-legend { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 6px; font-size: .8125rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--c-line); border-radius: 6px; overflow: hidden; }
+.ladder li { display: grid; justify-items: center; padding: 6px 2px; }
+.ladder li + li { border-left: 1px solid var(--c-line); }
+.ladder .ld { font-size: .8125rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.ladder .lr { font-size: 1.0625rem; font-weight: 600; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.ladder .lt { font-size: .75rem; color: var(--c-muted); min-height: 1em; }
+.ladder li.start { background: var(--c-accent-soft); }
+.ladder li.start .lt { color: var(--c-accent); font-weight: 600; }
+.flow p.rule { margin: 8px 0 0; font-size: .9375rem; color: var(--c-text); }
+.result-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.result-pair .result { border-bottom: 0; }
+.result-pair .formula { grid-column: 1 / -1; font-family: var(--font-mono); font-size: .8125rem; color: var(--c-muted); }
+.result-pair .result { grid-template-columns: 1fr; }
+.result-pair .value { text-align: left; }
+.flow p.alert { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid var(--c-danger); background: var(--c-danger-bg); color: var(--c-danger); font-size: .875rem; font-weight: 600; }
+.decide { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
+.decide li { display: grid; grid-template-columns: 4.75rem 1fr; gap: 8px; padding: 8px 0 8px 10px; border-bottom: 1px solid var(--c-line); border-left: 3px solid transparent; font-size: .9375rem; color: var(--c-muted); }
+.decide .th { font-variant-numeric: tabular-nums; font-weight: 600; }
+.decide li.on { color: var(--c-ink); }
+.decide li.on.ok { border-left-color: var(--c-accent); background: var(--c-accent-soft); }
+.decide li.on.mid { border-left-color: var(--c-warn); background: var(--c-warn-bg); }
+.decide li.on.no { border-left-color: var(--c-danger); background: var(--c-danger-bg); }
+@media print { .calc.flow { break-inside: auto; page-break-inside: auto; } .flow .step { break-inside: avoid; } .decide li.on { border-left-width: 3pt; font-weight: 600; } }
 
 /* ---------- Hyphenation ----------
    German compound words break into ragged lines on narrow screens.
